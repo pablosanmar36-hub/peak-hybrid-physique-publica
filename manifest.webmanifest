@@ -1,0 +1,17 @@
+{
+  "id": "/app",
+  "name": "Peak Hybrid Physique",
+  "short_name": "PeakHybrid",
+  "description": "Entreno híbrido: fuerza, carrera, nutrición y recuperación.",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06080b",
+  "theme_color": "#06080b",
+  "icons": [
+    { "src": "/landing/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/landing/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/landing/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

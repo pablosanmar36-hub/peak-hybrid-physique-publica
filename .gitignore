@@ -1,0 +1,34 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Dependencias y builds (por si más adelante se pasa a un proyecto con compilación)
+node_modules/
+dist/
+build/
+.vercel/
+
+# Entorno
+.env
+.env.local
+
+graphify-out/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+# Datos personales: nunca al repositorio
+supabase/ficha_pablo.sql
+# Pruebas locales
+prueba_app_local.html
+prueba_landing.html
+prueba_mock.js
+
+# Intermedios del build
+fuente/web/app_src.jsx
+fuente/web/tw.css

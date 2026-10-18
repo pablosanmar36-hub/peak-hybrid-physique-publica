@@ -1,0 +1,16 @@
+# Lo que está en el repositorio pero NO se publica en la web.
+# Sin esto, Vercel serviría cualquier archivo del repo por su ruta.
+.claude
+.playwright
+.playwright-cli
+supabase
+graphify-out
+README.md
+CLAUDE.md
+prueba_escritorio.html
+prueba_app_local.html
+*.sql
+*.md
+.env
+.env.*
+fuente

@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Hybrid Physique — Fuerza, carrera y Hyrox en un solo plan</title>
+<meta name="description" content="El plan de entrenamiento híbrido que se adapta cada semana a lo que haces de verdad: fuerza, running, Hyrox, recuperación y nutrición en una sola app.">
+<meta name="theme-color" content="#050607">
+<link rel="icon" href="/landing/logo-mark.webp">
+<meta property="og:title" content="Peak Hybrid Physique">
+<meta property="og:description" content="Un solo plan para fuerza, carrera y Hyrox que se ajusta cada semana a ti.">
+<meta property="og:image" content="/landing/metal.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="/landing/redir.js"></script>
+<style>
+  :root {
+    --bg: #050607; --bg2: #0a0d10; --card: rgba(14,18,22,.72); --line: rgba(255,255,255,.08);
+    --lime: #c8ff3d; --lime2: #a3e635; --text: #eef2f0; --sub: #9aa4ad; --dim: #5e6872;
+    --run: #38bdf8; --hyrox: #fb923c; --bad: #fb7185;
+    --f-d: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+    --f-t: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--f-t); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--lime); color: #000; }
+  .wrap { width: 100%; max-width: 1220px; margin: 0 auto; padding-inline: 20px; }
+  .d { font-family: var(--f-d); text-transform: uppercase; letter-spacing: .01em; line-height: .92; }
+  .lime { color: var(--lime); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--lime); }
+  .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--lime); }
+  section { position: relative; }
+
+  /* ── fondo vivo ── */
+  .bg-fx { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(600px 400px at var(--mx, 70%) var(--my, 20%), rgba(200,255,61,.09), transparent 70%),
+      radial-gradient(900px 600px at 10% 110%, rgba(56,189,248,.05), transparent 70%),
+      var(--bg); }
+  .grain { position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .05; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* ── nav ── */
+  .nav { position: fixed; top: 14px; left: 0; right: 0; z-index: 50; }
+  .nav .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 12px 10px 16px;
+    border: 1px solid var(--line); border-radius: 18px; background: rgba(6,8,10,.62); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img.m { height: 34px; width: auto; }
+  .brand img.w { height: 20px; width: auto; }
+  .nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; font-size: 13.5px; color: var(--sub); }
+  .nav ul a:hover { color: var(--text); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 12px; font-weight: 700; font-size: 14px; padding: 13px 20px; cursor: pointer; border: 0; transition: transform .2s ease, box-shadow .2s ease, background .2s; white-space: nowrap; }
+  .btn-lime { background: var(--lime); color: #070907; box-shadow: 0 0 0 0 rgba(200,255,61,.5); }
+  .btn-lime:hover { transform: translateY(-2px); box-shadow: 0 10px 34px -6px rgba(200,255,61,.55); }
+  .btn-ghost { background: rgba(255,255,255,.04); color: var(--text); border: 1px solid var(--line); }
+  .btn-ghost:hover { border-color: rgba(200,255,61,.45); }
+  .btn-sm { padding: 9px 14px; font-size: 13px; border-radius: 10px; }
+
+  /* ── hero ── */
+  .hero { min-height: 100svh; display: flex; align-items: center; padding: 120px 0 70px; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(5,6,7,.55), rgba(5,6,7,.92) 75%, var(--bg)), url("/landing/metal.jpg") center/cover no-repeat; opacity: .9; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .35;
+    background-image: linear-gradient(rgba(200,255,61,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(200,255,61,.07) 1px, transparent 1px);
+    background-size: 64px 64px; mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 70%); }
+  .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 40px; align-items: center; }
+  .hero h1 { font-size: clamp(52px, 8.4vw, 118px); margin: 18px 0 20px; font-weight: 800; }
+  .hero h1 .out { color: transparent; -webkit-text-stroke: 1.5px rgba(238,242,240,.65); }
+  .hero h1 .rot { display: inline-block; color: var(--lime); min-width: 4ch; }
+  .hero p.lead { font-size: clamp(16px, 1.5vw, 19px); line-height: 1.6; color: var(--sub); max-width: 540px; margin: 0 0 30px; }
+  .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .proof { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 40px; }
+  .proof div b { display: block; font-family: var(--f-d); font-size: 38px; color: var(--text); line-height: 1; }
+  .proof div span { font-size: 12px; color: var(--dim); }
+
+  /* teléfono */
+  .stage { position: relative; height: 640px; perspective: 1400px; }
+  .phone { position: absolute; left: 50%; top: 50%; width: 300px; height: 612px; margin: -306px 0 0 -150px; border-radius: 46px; padding: 11px;
+    background: linear-gradient(145deg, #2a2f35, #0c0e10 40%, #1b1f24); box-shadow: 0 50px 120px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.07), 0 0 80px -20px rgba(200,255,61,.25);
+    transform: rotateY(-16deg) rotateX(8deg) rotateZ(2deg); transform-style: preserve-3d; transition: transform .25s ease-out; }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: #07090b; padding: 44px 16px 16px; }
+  .screen::before { content: ""; position: absolute; top: 10px; left: 50%; width: 92px; height: 26px; margin-left: -46px; background: #000; border-radius: 20px; }
+  .s-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .s-top img { height: 20px; }
+  .s-av { width: 26px; height: 26px; border-radius: 50%; background: var(--lime); color: #000; display: grid; place-items: center; font-weight: 700; font-size: 12px; }
+  .s-card { background: #0e1216; border: 1px solid #1c242c; border-radius: 16px; padding: 12px; margin-bottom: 9px; }
+  .s-date { font-size: 10px; color: var(--sub); }
+  .s-title { font-family: var(--f-d); font-size: 22px; line-height: 1; margin: 3px 0; }
+  .s-tag { font-size: 9.5px; color: var(--lime); }
+  .s-pct { font-family: var(--f-d); font-size: 30px; color: var(--lime); }
+  .s-bar { height: 5px; background: #1a2229; border-radius: 4px; overflow: hidden; margin-top: 8px; }
+  .s-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--lime2), var(--lime)); border-radius: 4px; animation: fill 2.6s 0.6s cubic-bezier(.2,.8,.2,1) forwards; }
+  @keyframes fill { to { width: 74%; } }
+  .ex { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #172027; font-size: 11.5px; }
+  .ex:last-child { border: 0; }
+  .ex small { display: block; color: var(--dim); font-size: 9.5px; margin-top: 2px; }
+  .ex b { font-family: var(--f-d); font-size: 17px; font-weight: 600; }
+  .up { color: #4ade80; font-size: 9px; margin-right: 3px; }
+  .sets { display: flex; gap: 5px; margin-top: 8px; }
+  .sets span { flex: 1; height: 24px; border-radius: 7px; border: 1px solid #22303a; display: grid; place-items: center; font-size: 10px; color: var(--dim); }
+  .sets span.on { background: rgba(200,255,61,.12); border-color: var(--lime); color: var(--lime); }
+  .float { position: absolute; z-index: 3; border-radius: 16px; padding: 12px 14px; background: rgba(12,15,18,.78); border: 1px solid rgba(255,255,255,.1);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 20px 50px -15px rgba(0,0,0,.8); animation: bob 6s ease-in-out infinite; }
+  .float small { display: block; font-size: 10px; color: var(--sub); letter-spacing: .08em; text-transform: uppercase; }
+  .float b { font-family: var(--f-d); font-size: 28px; line-height: 1; }
+  .f1 { left: -10px; top: 70px; } .f2 { right: -6px; top: 230px; animation-delay: -2s; } .f3 { left: 10px; bottom: 60px; animation-delay: -4s; }
+  @keyframes bob { 50% { transform: translateY(-12px); } }
+  .ring { width: 54px; height: 54px; }
+  .ring circle { fill: none; stroke-width: 6; }
+  .ring .t { stroke: #1d262d; } .ring .v { stroke: var(--lime); stroke-linecap: round; stroke-dasharray: 150.8; stroke-dashoffset: 150.8; animation: ring 2.4s 1s ease-out forwards; transform: rotate(-90deg); transform-origin: center; }
+  @keyframes ring { to { stroke-dashoffset: 27; } }
+
+  /* ── marquee ── */
+  .marquee { border-block: 1px solid var(--line); background: #07090a; overflow: hidden; padding: 18px 0; }
+  .marquee .track { display: flex; gap: 48px; width: max-content; animation: slide 36s linear infinite; }
+  .marquee span { font-family: var(--f-d); font-size: 34px; font-weight: 700; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.25); display: flex; align-items: center; gap: 48px; }
+  .marquee span::after { content: "✦"; color: var(--lime); -webkit-text-stroke: 0; font-size: 18px; }
+  .marquee span:nth-child(3n) { color: var(--text); -webkit-text-stroke: 0; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* ── bloques ── */
+  .block { padding: 120px 0; }
+  .h2 { font-size: clamp(42px, 6vw, 84px); font-weight: 800; margin: 16px 0 18px; }
+  .intro { color: var(--sub); font-size: 17px; line-height: 1.65; max-width: 620px; }
+  .reveal { opacity: 0; transform: translateY(34px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* problema */
+  .pains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 54px; }
+  .pain { position: relative; min-height: 420px; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); display: flex; align-items: flex-end; }
+  .pain img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15) brightness(.55); transition: transform 1.2s ease, filter .6s; }
+  .pain:hover img { transform: scale(1.06); filter: grayscale(.2) contrast(1.1) brightness(.6); }
+  .pain::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(5,6,7,.96)); }
+  .pain .in { position: relative; z-index: 1; padding: 26px; }
+  .pain .n { font-family: var(--f-d); font-size: 76px; color: transparent; -webkit-text-stroke: 1px var(--lime); line-height: 1; }
+  .pain h3 { font-family: var(--f-d); font-size: 30px; text-transform: uppercase; margin: 8px 0; line-height: 1; }
+  .pain p { color: var(--sub); line-height: 1.55; font-size: 14.5px; margin: 0; }
+  .pain .fix { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(200,255,61,.25); color: var(--lime); font-size: 13.5px; font-weight: 600; }
+
+  /* demo interactiva */
+  .demo { display: grid; grid-template-columns: .95fr 1.05fr; gap: 28px; margin-top: 50px; align-items: stretch; }
+  .panel { border-radius: 26px; border: 1px solid var(--line); background: var(--card); padding: 30px; backdrop-filter: blur(10px); }
+  .panel h4 { margin: 0 0 4px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--sub); font-weight: 600; }
+  .ctl { margin-top: 26px; }
+  .ctl-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+  .ctl-top label { font-size: 14px; color: var(--sub); }
+  .ctl-top output { font-family: var(--f-d); font-size: 44px; line-height: 1; color: var(--text); }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--lime) var(--p, 50%), #1c242b var(--p, 50%)); outline: none; cursor: pointer; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #0b0e10; border: 3px solid var(--lime); box-shadow: 0 0 0 6px rgba(200,255,61,.15); }
+  input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #0b0e10; border: 3px solid var(--lime); }
+  .plan { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .chip { font-size: 12px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--sub); }
+  .verdict { display: flex; flex-direction: column; }
+  .next { display: flex; align-items: flex-end; gap: 18px; margin: 18px 0 8px; }
+  .next .big { font-family: var(--f-d); font-weight: 800; font-size: clamp(80px, 11vw, 150px); line-height: .82; transition: color .3s; }
+  .next .unit { font-family: var(--f-d); font-size: 34px; color: var(--sub); padding-bottom: 10px; }
+  .delta { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; width: fit-content; transition: all .3s; }
+  .why { margin-top: 22px; padding: 18px 20px; border-left: 3px solid var(--lime); background: rgba(255,255,255,.03); border-radius: 0 14px 14px 0; color: var(--text); line-height: 1.6; font-size: 15.5px; min-height: 102px; }
+  .weeks { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: auto; padding-top: 26px; }
+  .weeks div { height: 64px; border-radius: 8px; background: #141a1f; position: relative; overflow: hidden; }
+  .weeks div i { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, var(--lime), rgba(200,255,61,.35)); border-radius: 8px; transition: height .6s cubic-bezier(.2,.8,.2,1); }
+  .weeks div.dl i { background: linear-gradient(180deg, var(--run), rgba(56,189,248,.3)); }
+  .weeks small { display: block; text-align: center; font-size: 10px; color: var(--dim); margin-top: 6px; }
+
+  /* bento */
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 250px; gap: 16px; margin-top: 54px; }
+  .tile { position: relative; border-radius: 24px; border: 1px solid var(--line); background: var(--card); overflow: hidden; padding: 26px; display: flex; flex-direction: column; justify-content: flex-end; transition: border-color .3s, transform .3s; }
+  .tile:hover { border-color: rgba(200,255,61,.35); transform: translateY(-3px); }
+  .tile h3 { font-family: var(--f-d); font-size: 32px; text-transform: uppercase; margin: 0 0 8px; line-height: .95; position: relative; z-index: 1; }
+  .tile p { margin: 0; color: var(--sub); font-size: 14.5px; line-height: 1.55; position: relative; z-index: 1; max-width: 420px; }
+  .tile .ico { position: absolute; top: 22px; left: 26px; width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: rgba(200,255,61,.08); border: 1px solid rgba(200,255,61,.25); color: var(--lime); z-index: 1; }
+  .t-a { grid-column: span 4; grid-row: span 2; } .t-b { grid-column: span 2; grid-row: span 2; } .t-c, .t-d, .t-e { grid-column: span 2; }
+  .tile.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(.45) contrast(1.1); }
+  .tile.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(200deg, rgba(200,255,61,.18), transparent 40%), linear-gradient(180deg, transparent 20%, rgba(5,6,7,.95)); }
+  .tile.photo > *:not(img) { z-index: 2; }
+  .mini-cal { position: absolute; top: 26px; right: 26px; display: grid; grid-template-columns: repeat(7, 34px); gap: 6px; z-index: 2; }
+  .mini-cal span { height: 34px; border-radius: 9px; background: rgba(10,13,15,.8); border: 1px solid var(--line); display: grid; place-items: center; font-family: var(--f-d); font-size: 16px; color: var(--dim); }
+  .mini-cal .g { color: #4ade80; border-color: rgba(74,222,128,.4); } .mini-cal .r { color: var(--bad); border-color: rgba(251,113,133,.35); } .mini-cal .h { color: #000; background: var(--lime); border-color: var(--lime); }
+  .gauge { position: absolute; top: 30px; right: 26px; width: 150px; height: 150px; z-index: 2; }
+  .gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .gauge circle { fill: none; stroke-width: 10; }
+  .gauge .v { stroke: url(#gg); stroke-linecap: round; stroke-dasharray: 408; stroke-dashoffset: 408; transition: stroke-dashoffset 2s cubic-bezier(.2,.8,.2,1); }
+  .gauge.in .v { stroke-dashoffset: 73; }
+  .gauge b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--f-d); font-size: 54px; }
+  .sync { position: absolute; top: 24px; right: 22px; display: flex; gap: 8px; align-items: flex-end; z-index: 2; }
+  .sync i { display: block; border: 1.5px solid rgba(255,255,255,.25); border-radius: 8px; background: rgba(200,255,61,.05); position: relative; }
+  .sync i::after { content: ""; position: absolute; left: 22%; right: 22%; top: 30%; height: 3px; border-radius: 3px; background: var(--lime); animation: pulse 2.4s infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+
+  /* bloque de 8 semanas */
+  .timeline { margin-top: 60px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+  .step { position: relative; padding: 30px; border-radius: 24px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(200,255,61,.05), transparent 50%), var(--card); }
+  .step::before { counter-increment: s; content: "0" counter(s); font-family: var(--f-d); font-size: 16px; color: var(--lime); letter-spacing: .1em; }
+  .step h3 { font-family: var(--f-d); font-size: 34px; text-transform: uppercase; margin: 16px 0 10px; line-height: .95; }
+  .step p { color: var(--sub); line-height: 1.6; margin: 0; font-size: 15px; }
+
+  /* fotos y opiniones */
+  .gallery { display: grid; grid-template-columns: 1.2fr .8fr 1fr; gap: 16px; margin-top: 54px; }
+  .quote { position: relative; border-radius: 24px; overflow: hidden; min-height: 460px; border: 1px solid var(--line); display: flex; align-items: flex-end; }
+  .quote img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.85) brightness(.5) contrast(1.1); }
+  .quote::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(5,6,7,.97)); }
+  .quote .in { position: relative; z-index: 1; padding: 26px; }
+  .quote blockquote { margin: 0 0 16px; font-size: 18px; line-height: 1.5; }
+  .quote cite { font-style: normal; font-size: 13px; color: var(--sub); }
+  .quote cite b { color: var(--lime); font-weight: 600; }
+  .quote .stat { font-family: var(--f-d); font-size: 54px; color: var(--lime); line-height: 1; margin-bottom: 8px; }
+  .ejemplo { position: absolute; top: 16px; left: 16px; z-index: 2; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; background: rgba(0,0,0,.6); border: 1px solid var(--line); color: var(--sub); }
+
+  /* precios */
+  .toggle { display: inline-flex; padding: 5px; border-radius: 14px; border: 1px solid var(--line); background: #090c0e; margin-top: 30px; }
+  .toggle button { border: 0; background: transparent; color: var(--sub); font: 600 14px var(--f-t); padding: 10px 18px; border-radius: 10px; cursor: pointer; }
+  .toggle button.on { background: var(--lime); color: #000; }
+  .toggle em { font-style: normal; font-size: 11px; margin-left: 6px; opacity: .8; }
+  .prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; align-items: stretch; }
+  .price { position: relative; border-radius: 26px; border: 1px solid var(--line); background: var(--card); padding: 32px 28px; display: flex; flex-direction: column; }
+  .price.hot { border-color: rgba(200,255,61,.55); background: linear-gradient(180deg, rgba(200,255,61,.09), rgba(14,18,22,.8) 45%); box-shadow: 0 30px 80px -30px rgba(200,255,61,.35); }
+  .price .tag { position: absolute; top: -12px; left: 28px; background: var(--lime); color: #000; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; }
+  .price h3 { margin: 0; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--sub); font-weight: 600; }
+  .price .amt { font-family: var(--f-d); font-size: 76px; line-height: 1; margin: 18px 0 4px; }
+  .price .amt sup { font-size: 30px; vertical-align: top; margin-left: 3px; }
+  .price .per { color: var(--dim); font-size: 13.5px; min-height: 20px; }
+  .price ul { list-style: none; padding: 0; margin: 24px 0 28px; display: grid; gap: 11px; font-size: 14.5px; color: var(--text); }
+  .price li { display: flex; gap: 10px; line-height: 1.4; }
+  .price li::before { content: "✓"; color: var(--lime); font-weight: 700; }
+  .price .btn { margin-top: auto; width: 100%; }
+  .note { color: var(--dim); font-size: 12.5px; margin-top: 18px; }
+
+  /* faq */
+  .faq { margin-top: 44px; display: grid; gap: 10px; max-width: 860px; }
+  details { border: 1px solid var(--line); border-radius: 18px; background: var(--card); padding: 0 22px; transition: border-color .3s; }
+  details[open] { border-color: rgba(200,255,61,.35); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-weight: 600; font-size: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 24px; color: var(--lime); transition: transform .3s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 0 0 20px; color: var(--sub); line-height: 1.65; }
+
+  /* ══ PORTAL ══ */
+  .portal { padding: 140px 0 150px; overflow: hidden; text-align: center; }
+  .portal::before { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: radial-gradient(circle at 50% 55%, rgba(200,255,61,.12), transparent 45%), linear-gradient(180deg, var(--bg), #030404 50%, var(--bg)); }
+  .portal .h2 { margin-bottom: 10px; }
+  .orbit { position: relative; width: min(520px, 88vw); aspect-ratio: 1; margin: 50px auto 0; }
+  .orbit .o { position: absolute; inset: 0; border-radius: 50%; border: 1px dashed rgba(200,255,61,.18); animation: spin 40s linear infinite; }
+  .orbit .o:nth-child(2) { inset: 9%; border-style: solid; border-color: rgba(255,255,255,.05); animation-duration: 28s; animation-direction: reverse; }
+  .orbit .o:nth-child(3) { inset: 18%; border-color: rgba(200,255,61,.1); animation-duration: 20s; }
+  .orbit .o b { position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 18px var(--lime); }
+  .orbit .o:nth-child(2) b { background: var(--run); box-shadow: 0 0 18px var(--run); top: auto; bottom: -5px; }
+  .orbit .o:nth-child(3) b { background: var(--hyrox); box-shadow: 0 0 18px var(--hyrox); left: -5px; top: 50%; margin: -5px 0 0; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .labels span { position: absolute; font-family: var(--f-d); font-size: 13px; letter-spacing: .2em; color: var(--dim); text-transform: uppercase; }
+  .core { position: absolute; inset: 27%; border-radius: 50%; cursor: pointer; border: 0; padding: 0; background: #000; -webkit-tap-highlight-color: transparent; touch-action: none; user-select: none; -webkit-user-select: none;
+    box-shadow: 0 0 0 1px rgba(200,255,61,.3), 0 0 90px -10px rgba(200,255,61,.45), inset 0 0 40px rgba(0,0,0,.9); overflow: visible; transition: transform .3s; }
+  .core:hover { transform: scale(1.03); }
+  .core:focus-visible { outline: 2px solid var(--lime); outline-offset: 8px; }
+  .core .img { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
+  .core .img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.35); transition: transform 1.3s ease, filter .3s; filter: saturate(1.1); }
+  .core.holding .img img { transform: scale(1.55); filter: saturate(1.4) brightness(1.15); }
+  .core svg.prog { position: absolute; inset: -14px; width: calc(100% + 28px); height: calc(100% + 28px); transform: rotate(-90deg); pointer-events: none; }
+  .core svg.prog circle { fill: none; stroke-width: 5; }
+  .core svg.prog .t { stroke: rgba(255,255,255,.06); }
+  .core svg.prog .v { stroke: var(--lime); stroke-linecap: round; filter: drop-shadow(0 0 8px rgba(200,255,61,.8)); }
+  .pct { position: absolute; left: 50%; bottom: -74px; transform: translateX(-50%); font-family: var(--f-d); font-size: 22px; letter-spacing: .12em; color: var(--sub); white-space: nowrap; }
+  .pct b { color: var(--lime); font-size: 30px; }
+  .hint { margin-top: 110px; color: var(--sub); font-size: 14px; }
+  .hint a { color: var(--lime); border-bottom: 1px solid rgba(200,255,61,.4); }
+  .flash { position: fixed; inset: 0; z-index: 200; pointer-events: none; background: var(--lime); clip-path: circle(0 at var(--cx, 50%) var(--cy, 50%)); }
+  .flash.go { transition: clip-path .75s cubic-bezier(.7,0,.3,1); clip-path: circle(150% at var(--cx, 50%) var(--cy, 50%)); }
+  .flash .msg { position: absolute; inset: 0; display: grid; place-items: center; color: #050607; font-family: var(--f-d); font-weight: 800; font-size: clamp(40px, 8vw, 110px); text-transform: uppercase; opacity: 0; transition: opacity .3s .5s; text-align: center; line-height: .9; }
+  .flash.go .msg { opacity: 1; }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0 50px; color: var(--dim); font-size: 13px; }
+  footer .row { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
+
+  /* ── responsive ── */
+  @media (max-width: 980px) {
+    .nav ul { display: none; }
+    .hero-grid, .demo { grid-template-columns: 1fr; }
+    .stage { height: 600px; margin-top: 10px; }
+    .pains, .timeline, .prices { grid-template-columns: 1fr; }
+    .bento { grid-template-columns: 1fr 1fr; grid-auto-rows: 240px; }
+    .t-a { grid-column: span 2; grid-row: span 2; } .t-b { grid-column: span 2; grid-row: span 1; } .t-c, .t-d, .t-e { grid-column: span 1; }
+    .t-e { grid-column: span 2; }
+    .gallery { grid-template-columns: 1fr; }
+    .price.hot { order: -1; }
+  }
+  @media (max-width: 600px) {
+    .brand img.w { display: none; }
+    .block { padding: 84px 0; }
+    .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
+    .t-a, .t-b, .t-c, .t-d, .t-e { grid-column: span 1; grid-row: auto; min-height: 280px; }
+    .t-a { min-height: 460px; }
+    .mini-cal { grid-template-columns: repeat(7, 1fr); left: 20px; right: 20px; }
+    .mini-cal span { height: 30px; font-size: 14px; }
+    .float { transform: scale(.85); } .f1 { left: -14px; } .f2 { right: -14px; }
+    .phone { transform: scale(.92) rotateY(-10deg) rotateX(6deg); }
+    .pain { min-height: 360px; }
+    .quote { min-height: 380px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    .s-bar i { width: 74%; } .ring .v { stroke-dashoffset: 27; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-fx" id="bgfx"></div>
+<div class="grain"></div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap">
+    <div class="bar">
+      <a href="#top" class="brand" aria-label="Peak Hybrid Physique">
+        <img class="m" src="/landing/logo-mark.webp" alt="">
+        <img class="w" src="/landing/logo-word.webp" alt="Peak Hybrid Physique">
+      </a>
+      <ul>
+        <li><a href="#metodo">Método</a></li>
+        <li><a href="#demo">Cómo se adapta</a></li>
+        <li><a href="#app">La app</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#faq">Preguntas</a></li>
+      </ul>
+      <div style="display:flex;gap:8px">
+        <a href="/app" class="btn btn-ghost btn-sm" id="navEntrar">Entrar</a>
+        <a href="#precios" class="btn btn-lime btn-sm">Empezar gratis</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Entrenamiento híbrido inteligente</span>
+      <h1 class="d">Fuerza.<br><span class="out">Carrera.</span><br><span class="rot" id="rot">Hyrox.</span></h1>
+      <p class="lead">Un solo plan para todo lo que entrenas. Apuntas lo que haces de verdad y Peak Hybrid Physique <b style="color:var(--text)">reescribe tu semana siguiente</b>: sube kilos cuando toca, frena cuando no recuperas y te explica siempre por qué.</p>
+      <div class="cta">
+        <a href="#precios" class="btn btn-lime">Prueba 7 días gratis →</a>
+        <a href="#demo" class="btn btn-ghost">Ver cómo se adapta</a>
+      </div>
+      <div class="proof">
+        <div><b data-count="56">0</b><span>días de bloque periodizado</span></div>
+        <div><b data-count="3">0</b><span>disciplinas en un calendario</span></div>
+        <div><b><span data-count="100">0</span>%</b><span>ajustado a lo que haces</span></div>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="float f1">
+        <small>Readiness hoy</small>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px">
+          <svg class="ring" viewBox="0 0 60 60"><circle class="t" cx="30" cy="30" r="24"/><circle class="v" cx="30" cy="30" r="24"/></svg>
+          <b>82</b>
+        </div>
+      </div>
+      <div class="float f2">
+        <small>Semana que viene</small>
+        <b class="lime">▲ 52,5 kg</b>
+        <div style="font-size:11px;color:var(--sub);margin-top:4px">Press banca · 4×8 completado</div>
+      </div>
+      <div class="float f3">
+        <small>Racha</small>
+        <b>12 <span style="font-size:16px;color:var(--sub)">días</span></b>
+      </div>
+
+      <div class="phone" id="phone">
+        <div class="screen">
+          <div class="s-top"><img src="/landing/logo-word.webp" alt=""><div class="s-av">P</div></div>
+          <div class="s-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div>
+                <div class="s-date">Lunes 21 de septiembre</div>
+                <div class="s-title">Push A — Pecho, hombro</div>
+                <div class="s-tag">Semana 2 · día pesado</div>
+              </div>
+              <div class="s-pct" id="sPct">0%</div>
+            </div>
+            <div class="s-bar"><i></i></div>
+          </div>
+          <div class="s-card" style="padding:12px 12px 6px">
+            <div style="font-size:10px;color:var(--sub);margin-bottom:4px">Qué cambia respecto a la semana pasada</div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px">
+              <span style="font-size:9px;color:#4ade80;border:1px solid #4ade80;border-radius:6px;padding:1px 6px">▲ 50 → 52,5 kg</span>
+              <span style="font-size:9px;color:var(--run);border:1px solid var(--run);border-radius:6px;padding:1px 6px">▲ reps 8 → 10</span>
+            </div>
+          </div>
+          <div class="s-card">
+            <div class="ex"><div>Press banca con barra<small>4 × 6-8 · RIR 2</small></div><b><span class="up">▲</span>52,5 kg</b></div>
+            <div class="sets"><span class="on">✓</span><span class="on">✓</span><span class="on">✓</span><span>S4</span></div>
+            <div class="ex" style="margin-top:6px"><div>Press militar<small>3 × 8-10</small></div><b>22 kg</b></div>
+            <div class="ex"><div>Elevaciones laterales<small>4 × 12-20</small></div><b>6 kg</b></div>
+            <div class="ex"><div>Tríceps en polea<small>3 × 10-15</small></div><b>15 kg</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Fuerza</span><span>Running</span><span>Hyrox</span><span>Pliometría</span><span>Readiness</span><span>Nutrición</span><span>Recuperación</span><span>Progresión</span>
+    <span>Fuerza</span><span>Running</span><span>Hyrox</span><span>Pliometría</span><span>Readiness</span><span>Nutrición</span><span>Recuperación</span><span>Progresión</span>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section class="block" id="metodo">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">El problema</span>
+      <h2 class="d h2">Los planes fijos<br>se rompen en la <span class="lime">semana 3</span>.</h2>
+      <p class="intro">Un PDF no sabe que ayer dormiste cinco horas, que hiciste 40 kg en vez de 50 o que tienes carrera el jueves. Entrenar híbrido con un plan que no escucha es acumular fatiga hasta lesionarte o abandonar.</p>
+    </div>
+    <div class="pains">
+      <article class="pain reveal">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=900&q=70&auto=format&fit=crop" alt="Atleta levantando una barra en el gimnasio" loading="lazy">
+        <div class="in">
+          <div class="n">01</div>
+          <h3>Cargas a ciegas</h3>
+          <p>Subes peso porque “toca”, no porque lo hayas ganado. Estancamiento o lesión.</p>
+          <div class="fix">→ Doble progresión automática con tus datos reales.</div>
+        </div>
+      </article>
+      <article class="pain reveal">
+        <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=900&q=70&auto=format&fit=crop" alt="Corredores al amanecer" loading="lazy">
+        <div class="in">
+          <div class="n">02</div>
+          <h3>Correr contra la pierna</h3>
+          <p>Series el día antes de sentadilla pesada. Tu fuerza y tu carrera se sabotean.</p>
+          <div class="fix">→ Calendario híbrido que reparte la fatiga por ti.</div>
+        </div>
+      </article>
+      <article class="pain reveal">
+        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=900&q=70&auto=format&fit=crop" alt="Mano con reloj deportivo sujetando una mancuerna" loading="lazy">
+        <div class="in">
+          <div class="n">03</div>
+          <h3>Nadie te explica nada</h3>
+          <p>Cambian series y kilos sin motivo. Dejas de confiar en el plan y lo abandonas.</p>
+          <div class="fix">→ Cada cambio viene con su “por qué”.</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="block" id="demo" style="padding-top:40px">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Pruébalo aquí mismo</span>
+      <h2 class="d h2">Dile lo que hiciste.<br><span class="lime">Mira cómo responde.</span></h2>
+      <p class="intro">Este es el motor real de la app. Tu plan del lunes era press banca 4×6-8 con 50 kg. Mueve los controles como si acabaras de entrenar.</p>
+    </div>
+    <div class="demo">
+      <div class="panel reveal">
+        <h4>Lo que hiciste hoy</h4>
+        <div class="plan"><span class="chip">Press banca con barra</span><span class="chip">Plan: 4 × 6-8</span><span class="chip">50 kg</span></div>
+        <div class="ctl">
+          <div class="ctl-top"><label for="kg">Peso levantado</label><output id="kgOut">50 kg</output></div>
+          <input type="range" id="kg" min="30" max="60" step="2.5" value="50">
+        </div>
+        <div class="ctl">
+          <div class="ctl-top"><label for="reps">Repeticiones por serie</label><output id="repsOut">8</output></div>
+          <input type="range" id="reps" min="3" max="10" step="1" value="8">
+        </div>
+        <div class="ctl">
+          <div class="ctl-top"><label for="series">Series completadas</label><output id="seriesOut">4 / 4</output></div>
+          <input type="range" id="series" min="1" max="4" step="1" value="4">
+        </div>
+      </div>
+      <div class="panel verdict reveal">
+        <h4>Tu próximo lunes</h4>
+        <div class="next"><span class="big d" id="nextKg">52,5</span><span class="unit">kg</span></div>
+        <span class="delta" id="delta">▲ +2,5 kg</span>
+        <div class="why" id="why"></div>
+        <div>
+          <div class="weeks" id="weeks"></div>
+          <div class="weeks" style="padding-top:0;margin-top:0" id="weekLbl"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENTO -->
+<section class="block" id="app" style="padding-top:40px">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Todo en una app</span>
+      <h2 class="d h2">Tu entrenador,<br>nutricionista y <span class="lime">analista</span>.</h2>
+    </div>
+    <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#a3e635"/><stop offset="1" stop-color="#c8ff3d"/></linearGradient></defs></svg>
+    <div class="bento">
+      <div class="tile photo t-a reveal">
+        <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=1400&q=70&auto=format&fit=crop" alt="Atleta preparando una barra" loading="lazy">
+        <div class="mini-cal" aria-hidden="true">
+          <span class="g">14</span><span class="g">15</span><span class="g">16</span><span class="r">17</span><span class="g">18</span><span class="g">19</span><span class="h">20</span>
+        </div>
+        <h3>Un calendario que<br>no te miente</h3>
+        <p>Verde si lo hiciste, rojo si no. Fuerza, carrera y Hyrox en un bloque de 8 semanas con deload incluido, y cada día con su sesión exacta: series, kilos, RIR y descanso.</p>
+      </div>
+      <div class="tile t-b reveal" id="gaugeTile">
+        <div class="gauge" id="gauge"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="65" stroke="#161d23"/><circle class="v" cx="75" cy="75" r="65"/></svg><b>82</b></div>
+        <h3>Readiness diario</h3>
+        <p>Sueño, energía, dolor y esfuerzo de ayer en un semáforo. Si baja de 60, el plan te propone descanso activo antes de que te rompas.</p>
+      </div>
+      <div class="tile t-c reveal">
+        <div class="ico">⚖</div>
+        <h3>Nutrición y suplementos</h3>
+        <p>Macros por tipo de día y un stack con dosis y por qué, sin humo.</p>
+      </div>
+      <div class="tile t-d reveal">
+        <div class="sync" aria-hidden="true"><i style="width:26px;height:44px"></i><i style="width:44px;height:58px"></i><i style="width:72px;height:48px"></i></div>
+        <h3>En todos tus dispositivos</h3>
+        <p>Apunta en el gimnasio desde el móvil y revísalo en el ordenador. Sin botón de guardar.</p>
+      </div>
+      <div class="tile photo t-e reveal">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&q=70&auto=format&fit=crop" alt="Zona de mancuernas de un gimnasio" loading="lazy">
+        <h3>Lo que no estaba en el plan</h3>
+        <p>Ejercicios extra, sesiones fuera del gimnasio, km y ritmos. Todo suma al análisis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="block" style="padding-top:40px">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2 class="d h2">Tres pasos.<br><span class="lime">Ocho semanas.</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="step reveal"><h3>Entrena</h3><p>Abres “Hoy” y tienes la sesión exacta: calentamiento, ejercicios con kilos y descansos, enfriamiento. Marcas cada serie con un toque.</p></div>
+      <div class="step reveal"><h3>Apunta la verdad</h3><p>¿Hiciste 40 kg en vez de 50? ¿Te saltaste un ejercicio? ¿Olvidaste subir el martes? Lo anotas o lo corriges cuando quieras.</p></div>
+      <div class="step reveal"><h3>El plan evoluciona</h3><p>Cada lunes la app reescribe tus cargas, series y reps con reglas de periodización reales, y te enseña qué cambia y por qué.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OPINIONES -->
+<section class="block" style="padding-top:40px">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Hecho para atletas híbridos</span>
+      <h2 class="d h2">Para los que no<br>eligen <span class="lime">una sola cosa</span>.</h2>
+    </div>
+    <div class="gallery">
+      <figure class="quote reveal" style="margin:0">
+        <span class="ejemplo">Ejemplo</span>
+        <img src="https://images.unsplash.com/photo-1594737625785-a6cbdabd333c?w=1100&q=70&auto=format&fit=crop" alt="Atleta con una barra en un rack" loading="lazy">
+        <div class="in">
+          <div class="stat">+17,5 kg</div>
+          <blockquote>“Por primera vez subo en sentadilla mientras preparo un Hyrox. Y sé exactamente por qué cada semana cambia.”</blockquote>
+          <cite><b>Lucía M.</b> · Hyrox Pro, 29 años</cite>
+        </div>
+      </figure>
+      <figure class="quote reveal" style="margin:0">
+        <span class="ejemplo">Ejemplo</span>
+        <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=900&q=70&auto=format&fit=crop" alt="Corredor subiendo escaleras" loading="lazy">
+        <div class="in">
+          <div class="stat">−1:40 /5k</div>
+          <blockquote>“Dejé de correr series con las piernas destrozadas. El calendario lo reparte solo.”</blockquote>
+          <cite><b>Javier R.</b> · Corredor popular</cite>
+        </div>
+      </figure>
+      <figure class="quote reveal" style="margin:0">
+        <span class="ejemplo">Ejemplo</span>
+        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1000&q=70&auto=format&fit=crop" alt="Atleta haciendo abdominales" loading="lazy">
+        <div class="in">
+          <div class="stat">8/8</div>
+          <blockquote>“Siempre abandonaba en la semana 3. Ver los días en verde engancha más que cualquier motivación.”</blockquote>
+          <cite><b>Marta G.</b> · Opositora, 24 años</cite>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section class="block" id="precios" style="padding-top:40px">
+  <div class="wrap" style="text-align:center">
+    <div class="reveal">
+      <span class="eyebrow">Precios</span>
+      <h2 class="d h2">Menos que <span class="lime">un batido</span><br>a la semana.</h2>
+      <div class="toggle" role="tablist" aria-label="Periodo de pago">
+        <button class="on" data-per="m" role="tab" aria-selected="true">Mensual</button>
+        <button data-per="a" role="tab" aria-selected="false">Anual <em>−35 %</em></button>
+      </div>
+    </div>
+    <div class="prices" style="text-align:left">
+      <div class="price reveal">
+        <h3>Starter</h3>
+        <div class="amt d">0<sup>€</sup></div>
+        <div class="per">7 días completos</div>
+        <ul><li>Plan híbrido de 8 semanas</li><li>Sesión de hoy y calendario</li><li>Registro de series y kilos</li></ul>
+        <a href="#entrar" class="btn btn-ghost">Probar gratis</a>
+      </div>
+      <div class="price hot reveal">
+        <span class="tag">Más elegido</span>
+        <h3>Athlete</h3>
+        <div class="amt d"><span data-m="12,99" data-a="8,25">12,99</span><sup>€</sup></div>
+        <div class="per" data-m="al mes" data-a="al mes · 99 € al año">al mes</div>
+        <ul><li>Todo lo de Starter</li><li>Progresión automática semanal</li><li>Readiness, sueño y recuperación</li><li>Nutrición y suplementación</li><li>Sincronizado en todos tus dispositivos</li></ul>
+        <a href="#entrar" class="btn btn-lime">Empezar 7 días gratis →</a>
+      </div>
+      <div class="price reveal">
+        <h3>Coach 1:1</h3>
+        <div class="amt d"><span data-m="49" data-a="39">49</span><sup>€</sup></div>
+        <div class="per" data-m="al mes" data-a="al mes · facturado anual">al mes</div>
+        <ul><li>Todo lo de Athlete</li><li>Revisión semanal personalizada</li><li>Ajuste del plan a tu calendario</li><li>Chat directo con el entrenador</li></ul>
+        <a href="#entrar" class="btn btn-ghost">Hablar con un coach</a>
+      </div>
+    </div>
+    <p class="note">Precios orientativos. Cancela cuando quieras, sin permanencia.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="block" id="faq" style="padding-top:40px">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Preguntas</span>
+      <h2 class="d h2">Lo que te estás<br><span class="lime">preguntando</span>.</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>¿Sirve si nunca he hecho Hyrox?</summary><p>Sí. El bloque empieza por debajo de tu capacidad a propósito y construye la base de fuerza y carrera antes de meter intensidad. La semana 4 es de descarga para que llegues entero.</p></details>
+      <details class="reveal"><summary>¿Qué pasa si fallo un día o hago menos peso?</summary><p>Nada malo: lo apuntas y la app recalcula. Si repites por debajo del rango dos semanas, baja la carga un 10 %; si completas todo arriba del rango, sube. Siempre te dice por qué.</p></details>
+      <details class="reveal"><summary>¿Necesito un reloj deportivo?</summary><p>No. Puedes anotar sueño, energía y esfuerzo a mano en segundos. Las integraciones con relojes se irán añadiendo por las vías oficiales de cada marca.</p></details>
+      <details class="reveal"><summary>¿Funciona en móvil, tablet y ordenador?</summary><p>Sí, es la misma cuenta en todos. Lo que apuntas en el gimnasio desde el móvil aparece al momento en el ordenador.</p></details>
+      <details class="reveal"><summary>¿Puedo cancelar cuando quiera?</summary><p>Sí. Sin permanencia y sin letra pequeña. Tus datos siguen siendo tuyos y puedes descargarlos.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- PORTAL -->
+<section class="portal" id="entrar">
+  <div class="wrap">
+    <span class="eyebrow">Tu laboratorio te espera</span>
+    <h2 class="d h2">Mantén pulsado<br>para <span class="lime">entrar</span>.</h2>
+    <p class="intro" style="margin:0 auto">Como una serie: no vale a medias. Mantén el emblema hasta llegar al 100 %.</p>
+    <div class="orbit" id="orbit">
+      <div class="o"><b></b></div>
+      <div class="o"><b></b></div>
+      <div class="o"><b></b></div>
+      <div class="labels" aria-hidden="true">
+        <span style="top:3%;left:50%;transform:translateX(-50%)">Fuerza</span>
+        <span style="bottom:3%;left:50%;transform:translateX(-50%)">Running</span>
+        <span style="top:50%;left:-2%;transform:translateY(-50%) rotate(-90deg)">Hyrox</span>
+        <span style="top:50%;right:-4%;transform:translateY(-50%) rotate(90deg)">Recovery</span>
+      </div>
+      <button class="core" id="core" aria-label="Mantén pulsado para entrar en la app">
+        <span class="img"><img src="/landing/emblema.jpg" alt=""></span>
+        <svg class="prog" viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="46"/><circle class="v" id="progV" cx="50" cy="50" r="46" stroke-dasharray="289" stroke-dashoffset="289"/></svg>
+        <span class="pct" id="pct"><b id="pctN">0</b> %</span>
+      </button>
+    </div>
+    <p class="hint">¿Con prisa? <a href="/app">Entra directamente</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <div class="brand"><img class="m" src="/landing/logo-mark.webp" alt="" style="height:28px"><span>© 2026 Peak Hybrid Physique</span></div>
+    <div>Fotos de ejemplo: Unsplash · Testimonios ilustrativos</div>
+  </div>
+</footer>
+
+<div class="flash" id="flash"><div class="msg">Entrando<br>al laboratorio</div></div>
+
+<script src="/landing/landing.js"></script>
+</body>
+</html>

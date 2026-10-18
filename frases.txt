@@ -1,0 +1,45 @@
+# Banco de frases de motivación de Peak Hybrid Physique.
+# Una frase por línea. Las líneas que empiezan por # no se muestran.
+# La app enseña una distinta cada día, siguiendo el orden de la lista.
+# Para cambiarlas: edita este archivo en GitHub y guarda; en un minuto salen en la app.
+
+Nadie se acuerda de los días que no entrenaste. Tú sí te acordarás de los que sí.
+La disciplina es hacerlo también el día que no te apetece.
+Un día bueno no te cambia. Cien días normales seguidos, sí.
+No compites contra nadie del gimnasio. Compites contra el tú de la semana pasada.
+El cansancio de hoy es la fuerza de dentro de un mes.
+Si fuera fácil, todo el mundo tendría el físico que tú estás construyendo.
+Hoy no hace falta ser el mejor. Hace falta aparecer.
+Cada serie cuenta, incluso la que nadie ve.
+El progreso no grita. Se nota cuando miras atrás.
+Entrenar es la hora del día en la que solo depende de ti.
+Tu cuerpo aguanta más de lo que tu cabeza te dice.
+La constancia gana a la motivación todos los días de la semana.
+Tres kilos más en la barra son tres meses de no rendirte.
+No esperes a tener ganas. Las ganas llegan a mitad del calentamiento.
+Correr cuando llueve también cuenta doble.
+Duerme, come y entrena. Lo demás es ruido.
+El dolor de la última repetición es el que te cambia.
+Un mal entreno es mejor que ningún entreno.
+Lo que haces cuando nadie mira es lo que te define.
+Hoy siembras. En ocho semanas recoges.
+La racha no se rompe en un día malo. Se rompe cuando lo dejas.
+El primer paso de cada sesión es el más difícil. Ya lo tienes dado.
+Fuerza para levantar, fondo para aguantar y cabeza para no parar.
+El híbrido no elige entre fuerte y rápido. Es las dos cosas.
+Si tienes que descansar, descansa. Pero no abandones.
+No cuentes los días. Haz que los días cuenten.
+Sudor hoy, orgullo mañana.
+El que madruga para entrenar ya ha ganado el día.
+Hay días para batir récords y días para no fallar. Los dos suman.
+Una sesión más es una excusa menos.
+Nadie te va a regalar el físico. Te lo vas a ganar serie a serie.
+El límite está un poco más lejos de donde crees.
+Tu única obligación hoy es ser un poco mejor que ayer.
+El Hyrox no se gana el día de la carrera. Se gana hoy.
+Respira, aprieta y termina lo que empezaste.
+Las excusas no queman calorías.
+Cuando pienses en parar, piensa en por qué empezaste.
+Lo difícil de hoy será tu calentamiento de mañana.
+La mejor versión de ti se está entrenando ahora mismo.
+Sin prisa, pero sin pausa.
