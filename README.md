@@ -1,78 +1,81 @@
 # PeakHybridPhysique
 
-Aplicación web personal de entrenamiento híbrido: fuerza, carrera y preparación
-para Hyrox, con seguimiento de nutrición, suplementación, salud y readiness.
+App web de entrenamiento híbrido para cualquier atleta: fuerza, carrera y
+HYROX, con nutrición, suplementación, salud y readiness.
 
 ## Qué es
 
-Una página de presentación (`index.html`, en `/`) y la app estática y autocontenida (`app.html`, en `/app`). No necesita servidor,
-ni instalación de dependencias, ni proceso de compilación: el JSX se compila en
-el navegador al abrir la página.
-
-## Tecnología
-
-- **React 18.2** y **ReactDOM** (builds UMD desde cdnjs)
-- **Babel Standalone 7.24.7** — compila el JSX en el navegador
-- **Recharts 2.15.4** — gráficas
-- **pdf.js 3.11.174** — lectura del menú del comedor en PDF
-- **Tailwind** (Play CDN) — utilidades de layout
-- **Google Fonts** — Barlow Condensed e Inter
-- Iconos SVG propios y todas las imágenes incrustadas en base64
+- `index.html` (en `/`): la página de presentación.
+- `app.html` (en `/app`): la aplicación.
+- Cada atleta elige su programa en **Entreno → Programas**. La biblioteca tiene
+  18 familias (fuerza, hipertrofia, híbrido, running, HYROX, pérdida de grasa
+  y en casa), en 3 niveles y de 4 a 16 semanas.
+- Nadie empieza con pesos de otra persona: la primera semana cada uno elige
+  los suyos y, a partir de ahí, las cargas se ajustan a lo que anota.
 
 ## Estructura
 
 ```
-peak-hybrid-physique/
-├── index.html          página de presentación (landing)
-├── app.html            la aplicación completa (/app)
-├── landing/            logos y fotos de la landing
-├── api/
-│   └── config.js       función serverless: configuración pública de Supabase
-├── vercel.json
-├── .gitignore
+peak-hybrid-physique-publica/
+├── index.html, landing/     página de presentación
+├── app.html, app.js, app.css  la app compilada (no se editan a mano)
+├── fuente/
+│   ├── v3_component_body.jsx  el código fuente de la app
+│   ├── build.py               compila la app
+│   └── pruebas/               pruebas del motor de programas
+├── api/                    funciones serverless de Vercel
+├── supabase/               SQL de las tablas, con RLS
+├── vendor/                 librerías servidas desde el propio dominio
+├── vercel.json             cabeceras de seguridad (CSP) y rutas
+├── SEGURIDAD.md            cómo está protegida y qué hay que configurar
 └── README.md
 ```
 
-## Desarrollo local
-
-Cualquier servidor estático vale. Por ejemplo:
+## Compilar y probar
 
 ```bash
-python -m http.server 8000
+py fuente/build.py
 ```
 
-Y abrir `http://localhost:8000`.
+Genera `app.js`, `app.css` y `app.html`. El JSX se compila con esbuild y
+Tailwind con su CLI, así que el navegador no ejecuta código generado al vuelo
+y la CSP puede prohibir `eval` y los scripts de fuera.
+
+```bash
+node fuente/pruebas/prueba_programas.js
+```
+
+Para verla en local vale cualquier servidor estático:
+
+```bash
+py -m http.server 8000
+```
+
+## Tecnología
+
+- React 18, Recharts y pdf.js, servidos desde `/vendor`.
+- Tailwind, compilado en el build.
+- Supabase: cuentas, 2FA y base de datos con RLS.
+- Funciones de Vercel en `api/`:
+  - `config`: configuración pública de Supabase.
+  - `coach`: entrenador con IA.
+  - `cuenta`: borrar la cuenta.
+  - `avisos`: notificaciones push.
+  - `strava` y `garmin`: conexiones con esas plataformas.
 
 ## Despliegue en Vercel
 
-Importar el repositorio en Vercel con **Framework Preset: Other**, dejando
-vacíos *Build Command* y *Output Directory*. Se sirve tal cual, y Vercel
-detecta por sí solo la función de `api/`.
+Importar el repositorio con **Framework Preset: Other** y dejar vacíos
+*Build Command* y *Output Directory*. Lo que no se publica está en
+`.vercelignore`.
 
-## Supabase
+Las variables de entorno y los ajustes de Supabase están en `SEGURIDAD.md`.
+La URL y la clave publishable de Supabase llegan al navegador desde
+`/api/config`. Las claves secretas solo viven en Vercel, nunca en el código.
 
-La autenticación y la base de datos van contra Supabase. La URL y la clave
-anónima no están escritas en `app.html`: el navegador las pide a
-`/api/config`, que las lee de las variables de entorno del proyecto en Vercel.
+## Datos
 
-En Vercel → Settings → Environment Variables hay que definir:
-
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-
-Si faltan, la app no falla: sigue funcionando con el almacenamiento local y
-muestra un aviso en pantalla indicando qué variable falta.
-
-## Datos y privacidad
-
-Todo lo que se anota (series, pesos, readiness, sesiones de la base, ideas y
-ajustes) se guarda en el navegador, con una entrada por fecha. No se envía a
-ningún servidor.
-
-Dos funciones dependen de la plataforma de Claude y quedan desactivadas fuera
-de ella, sin romper el resto de la aplicación: el guardado sincronizado entre
-dispositivos y el análisis del menú del comedor en PDF.
-
-## Pendiente
-
-- Manifest, service worker e iconos para instalarla como PWA en Android
+- Lo que anota cada atleta se guarda en su navegador y se sincroniza con su
+  cuenta (tabla `estado_app`, una fila por usuario con RLS), así que se ve
+  igual en todos sus dispositivos.
+- Cada atleta puede descargar sus datos y borrar la cuenta entera.

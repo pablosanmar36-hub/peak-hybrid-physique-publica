@@ -23,7 +23,7 @@ graphify-out/
 .playwright-cli/
 
 # Datos personales: nunca al repositorio
-supabase/ficha_pablo.sql
+supabase/ficha_*.sql
 # Pruebas locales
 prueba_app_local.html
 prueba_landing.html

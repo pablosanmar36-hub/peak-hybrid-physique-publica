@@ -18,8 +18,6 @@ Este archivo no se publica en la web (`.vercelignore`).
 
 Ejecuta los archivos en este orden: `estado_app.sql`, `avisos_push.sql`, `comunidad.sql`, `strava.sql`, `garmin.sql` y `seguridad.sql`. Se pueden repetir sin romper nada.
 
-`ficha_pablo.sql` es solo para la cuenta de Pablo y no está en git.
-
 ## Variables de entorno en Vercel
 
 | Variable | Para qué |

@@ -1,5 +1,5 @@
-/* Pruebas del motor de programas: catálogo completo, bloque original idéntico
-   al de antes y progresión con pesos elegidos por el atleta.
+/* Pruebas del motor de programas: catálogo completo, bloque híbrido sin pesos
+   de nadie y progresión con pesos elegidos por el atleta.
    Uso: node fuente/pruebas/prueba_programas.js */
 const fs = require("fs");
 const vm = require("vm");
@@ -26,12 +26,10 @@ const EXPORTA = "this.X = { crearPrograma, DATA, isoDe, fechaDeISO, masDias, " +
   "FAMILIAS: typeof FAMILIAS === 'undefined' ? null : FAMILIAS, " +
   "ejDeSemana: typeof ejDeSemana === 'undefined' ? null : ejDeSemana, " +
   "planEn: typeof planEn === 'undefined' ? null : planEn, " +
-  "ENTRADA_LEGADO: typeof ENTRADA_LEGADO === 'undefined' ? null : ENTRADA_LEGADO, " +
   "plan: () => typeof PLAN_ACT === 'undefined' ? null : PLAN_ACT, " +
   "dentroBloque, semanaBloque };";
 
 const nuevo = cargar(path.join(FUENTE, "v3_component_body.jsx"), EXPORTA).X;
-const viejo = cargar(path.join(__dirname, "referencia_antes_programas.jsx"), EXPORTA).X;
 
 console.log("Fases");
 ok(nuevo.fasesDe(8).join() === "base,base,base,deload,intensidad,intensidad,intensidad,descarga", "8 semanas = el bloque original");
@@ -71,30 +69,19 @@ const pub = nuevo.programaDe("hibrido-avz.8");
 const conKg = JSON.stringify(pub.dias7).match(/[^"]*\d kg[^"]*/g) || [];
 ok(conKg.length === 0, "la versión pública del bloque original no lleva los kilos de nadie" + (conKg.length ? ": " + conKg.slice(0, 3).join(" | ") : ""));
 
-console.log("El bloque original no cambia");
-const reg = {};
-const anota = (iso, ej, peso, series, reps) => { (reg[iso] = reg[iso] || {})[ej] = { peso: peso, series: series, reps: reps }; };
-anota("2026-09-14", "Press banca con barra", "50", "4", "8,8,8,8");
-anota("2026-09-21", "Press banca con barra", "52,5", "4", "8,7,7,6");
-anota("2026-09-16", "Jalón al pecho", "30", "4", "10,10,10,10");
-anota("2026-09-19", "Sentadilla", "40", "4", "8,8,8,8");
-anota("2026-09-26", "Sentadilla", "45", "4", "5,5,4,4");
-anota("2026-10-03", "Sentadilla", "45", "4", "5,5,5,5");
-viejo.fijarPlanes && viejo.fijarPlanes([]);
-nuevo.fijarPlanes([nuevo.ENTRADA_LEGADO]);
-const PV = viejo.crearPrograma(reg, []), PN = nuevo.crearPrograma(reg, []);
-let difs = [];
-const limpia = (s) => JSON.stringify(s, (k, v) => (k === "motivoFase" ? undefined : v));
-for (let i = -7; i < 63; i++) {
-  const f = viejo.masDias(new Date(2026, 8, 14), i);
-  const a = PV.sesion(f), b = PN.sesion(f);
-  const la = limpia(a.principales.concat(a.accesorios)), lb = limpia(b.principales.concat(b.accesorios));
-  if (la !== lb || a.titulo !== b.titulo) difs.push(viejo.isoDe(f));
-  const ea = PV.estadoDia(f, {}), eb = PN.estadoDia(f, {});
-  if (ea.total !== eb.total) difs.push("estado " + viejo.isoDe(f));
+console.log("Bloque híbrido de la biblioteca");
+const HIBRIDO = { id: "hibrido-avz.8", inicio: "2026-09-14", desde: "2026-09-14" };
+nuevo.fijarPlanes([HIBRIDO]);
+const PN = nuevo.crearPrograma({}, []);
+let sinTitulo = [];
+for (let i = 0; i < 56; i++) {
+  const f = nuevo.masDias(new Date(2026, 8, 14), i), s = PN.sesion(f);
+  if (!s.titulo) sinTitulo.push(nuevo.isoDe(f));
+  if (!s.descanso && s.principales.some((e) => /\d\s*kg/i.test(String(e.peso)))) sinTitulo.push("kg " + nuevo.isoDe(f));
 }
-ok(difs.length === 0, "70 días de recetas idénticas a las de antes (pesos, series, RIR, cambios)" + (difs.length ? ": " + difs.slice(0, 6).join(", ") : ""));
-ok(nuevo.semanaBloque(new Date(2026, 9, 5)) === 4 && nuevo.dentroBloque(new Date(2026, 10, 8)) && !nuevo.dentroBloque(new Date(2026, 10, 9)), "semanas y límites del bloque iguales");
+ok(sinTitulo.length === 0, "8 semanas con sesión y sin kilos de partida" + (sinTitulo.length ? ": " + sinTitulo.slice(0, 6).join(", ") : ""));
+ok(nuevo.semanaBloque(new Date(2026, 9, 5)) === 4 && nuevo.dentroBloque(new Date(2026, 10, 8)) && !nuevo.dentroBloque(new Date(2026, 10, 9)), "semanas y límites del bloque");
+ok(!nuevo.programaDe("peak-bloque-1"), "el bloque personal ya no existe");
 
 console.log("Programa de la biblioteca con pesos elegidos");
 nuevo.fijarPlanes([{ id: "fuerza-ini.8", inicio: "2026-10-05", desde: "2026-10-05" }]);
@@ -130,9 +117,9 @@ ok(cont(8).ej === "Test 5 km", "última semana: test de 5 km");
 ok(!nuevo.dentroBloque(new Date(2026, 9, 6)) && nuevo.dentroBloque(new Date(2026, 9, 8)), "lo anterior a «desde» no cuenta como fallado");
 
 console.log("Cambiar de programa no reescribe el pasado");
-nuevo.fijarPlanes([nuevo.ENTRADA_LEGADO, { id: "hiper-int.12", inicio: "2026-10-05", desde: "2026-10-08", dias: [0, 1, 3, 4] }]);
-P = nuevo.crearPrograma(reg, []);
-ok(P.sesion(new Date(2026, 9, 7)).titulo === PN.sesion(new Date(2026, 9, 7)).titulo, "el 7 de octubre sigue siendo del bloque original");
+nuevo.fijarPlanes([HIBRIDO, { id: "hiper-int.12", inicio: "2026-10-05", desde: "2026-10-08", dias: [0, 1, 3, 4] }]);
+P = nuevo.crearPrograma({}, []);
+ok(P.sesion(new Date(2026, 9, 7)).titulo === PN.sesion(new Date(2026, 9, 7)).titulo, "el 7 de octubre sigue siendo del bloque híbrido");
 ok(P.sesion(new Date(2026, 9, 8)).titulo === "Torso B", "el 8 de octubre ya es del programa nuevo (" + P.sesion(new Date(2026, 9, 8)).titulo + ")");
 ok(nuevo.plan().nombre === "Hipertrofia torso-pierna", "programa de hoy: el nuevo");
 nuevo.fijarPlanes([{ id: "no-existe.8", inicio: "2026-10-05" }, { id: "fuerza-ini.8", inicio: "x" }]);

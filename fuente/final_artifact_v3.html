@@ -664,91 +664,14 @@ const DATA = {
     masaMagra: null,
     objetivo: "",
     fechaObjetivo: "",
-    inicioBloque: "2026-09-14",
     adherencia: 0,
     racha: 0
   },
-  mesociclo: {
-    nombre: "Bloque 1 — Base híbrida",
-    semana: 1,
-    total: 8,
-    fase: "Acumulación",
-    inicio: "Lun 14 sep 2026",
-    fin: "Dom 8 nov 2026",
-    proximoDeload: "Semana 4 (5 oct)",
-    rpeObjetivo: 6.5
-  },
-  bloque8: [
-    { s: "S1", f: "14-20 sep", vol: 78, int: 62, nota: "Anclaje técnico. RPE 7-8 y 2-3 reps en recámara." },
-    { s: "S2", f: "21-27 sep", vol: 86, int: 68, nota: "Primera subida de carga en los días pesados." },
-    { s: "S3", f: "28 sep-4 oct", vol: 94, int: 74, nota: "Pico de volumen del primer tercio." },
-    { s: "S4", f: "5-11 oct", vol: 55, int: 66, nota: "Deload: mismo peso, un 40 % menos de series." },
-    { s: "S5", f: "12-18 oct", vol: 90, int: 80, nota: "Vuelve la carga con más intensidad (RPE 8-9)." },
-    { s: "S6", f: "19-25 oct", vol: 96, int: 85, nota: "Series de carrera más largas." },
-    { s: "S7", f: "26 oct-1 nov", vol: 100, int: 90, nota: "Semana tope del bloque." },
-    { s: "S8", f: "2-8 nov", vol: 58, int: 92, nota: "Descarga y re-test de las 4 marcas." }
-  ],
   pesoSerie: [
     { s: "Hoy", peso: 70, grasa: null }
   ],
-  semana: [
-    {
-      dia: "Lun", fecha: "14 sep", tipo: "fuerza", color: C.fuerza,
-      titulo: "Push A — Pecho, hombro, tríceps", dur: "70 min", estado: "primero", rpe: null,
-      bloques: ["Press banca 4×6-8 · 50 kg", "Press militar sentado 3×8-10 · 20 kg c/u", "Press inclinado mancuernas 3×10-12 · 12 kg c/u", "Laterales 4×12-20 · 6 kg", "Tríceps: polea 3×10-15 + francés 3×10-15", "Hollow hold 3×20-30 s"],
-      nota: "Día 1 del bloque y día pesado: es de los tres días en los que sí se sube peso. Deja 2-3 reps en recámara."
-    },
-    {
-      dia: "Mar", fecha: "15 sep", tipo: "run", color: C.run,
-      titulo: "Carrera larga Z2 + pliometría", dur: "60 min", estado: "pendiente", rpe: null,
-      bloques: ["Pliometría en fresco: ~120 contactos", "Carrera cómoda 35-40' · 5:00-5:15 /km", "FC 140-148 ppm, ritmo conversacional", "Vuelta a la calma + estiramientos 10'"],
-      nota: "Pliometría SIEMPRE antes de correr: la potencia se entrena en fresco. Es día suave, no compitas contigo mismo."
-    },
-    {
-      dia: "Mié", fecha: "16 sep", tipo: "fuerza", color: C.fuerza,
-      titulo: "Pull A — Espalda, bíceps, trapecio", dur: "70 min", estado: "pendiente", rpe: null,
-      bloques: ["Jalón al pecho 4×8-10 · 30 kg", "Remo sentado en polea 4×10-12 · 25 kg", "Remo mancuerna 3×10-12 · 12 kg", "Curl barra 4×10-15 · 10 kg", "Curl martillo 3×10-12 · 8 kg c/u", "Encogimientos 3×15-20 · 15 kg", "Dead bug 3×10-12 por lado"],
-      nota: "Día pesado, pero para en RPE 8-9. Si vas al fallo hoy, el domingo no podrás entrenar espalda."
-    },
-    {
-      dia: "Jue", fecha: "17 sep", tipo: "fuerza", color: C.fuerza,
-      titulo: "Lower A — Pierna completa", dur: "80 min", estado: "pendiente", rpe: null,
-      bloques: ["Sentadilla 4×6-8 · 40 kg", "Peso muerto rumano 4×8-10 · 40 kg", "Prensa 3×10-12 · 80 kg", "Búlgara 3×8 por pierna · 10 kg c/u", "Curl femoral 3×10-15 · 20 kg", "Gemelo 4×12-20 · 30 kg", "Plancha 3×30-45 s + Pallof 3×10"],
-      nota: "El día más pesado de la semana: 72 h desde la pliometría del martes y 48 h hasta el Lower B del domingo."
-    },
-    {
-      dia: "Vie", fecha: "18 sep", tipo: "fuerza", color: C.plio,
-      titulo: "Push B — Ligero (flexible)", dur: "50 min", estado: "pendiente", rpe: null,
-      bloques: ["3 series por ejercicio, nunca 4", "Press inclinado máquina 3×10-12 · 25 kg", "Press Arnold 3×10-12 · 10 kg c/u", "Aperturas 3×12-15 + frontales 3×12-15", "Patada tríceps 3×12-15 + fondos en banco 3×10-12", "Plancha lateral 3×30-45 s por lado"],
-      nota: "Día condicional: si el readiness de hoy baja de 60, cámbialo por descanso activo. Aquí NUNCA se sube peso."
-    },
-    {
-      dia: "Sáb", fecha: "19 sep", tipo: "fuerza", color: C.plio,
-      titulo: "Pull B + Lower B — Ligero", dur: "65 min", estado: "pendiente", rpe: null,
-      bloques: ["Jalón neutro 3×10-12 · 25 kg", "Remo con apoyo de pecho 3×10-12 · 25 kg", "Face pull 3×15-20 · 10 kg", "Curl predicador 3×10-12 + concentrado 3×12-15", "Lower B: peso muerto rumano 3×10 · 30 kg", "Zancadas 3×10 por pierna + gemelo 3×15", "Farmer walk 3×30-40 m · 15 kg c/u"],
-      nota: "Segundo toque de pierna de la semana, en ligero y a 24 h del sábado. Cargas 10-15 % por debajo del día pesado."
-    },
-    {
-      dia: "Dom", fecha: "20 sep", tipo: "run", color: C.run,
-      titulo: "Series de carrera", dur: "45 min", estado: "pendiente", rpe: null,
-      bloques: ["Trote suave 10' + movilidad dinámica", "3 progresivos de 60 m", "6 × 400 m · recuperación 90 s", "Vuelta a la calma 10'"],
-      nota: "Si las piernas vienen cargadas del martes, baja a 4-5 series o pásalo a Z2. Si la técnica se rompe, se para."
-    }
-  ],
-  volumenSemanal: {
-    seriesLower: 30,
-    seriesUpper: 77,
-    km: 14,
-    hyroxMin: 0,
-    contactosPlio: 120
-  },
-  puente: [
-    {
-      dia: "Dom", fecha: "6 sep", t: "Logística y descanso", c: C.rest,
-      bloques: ["Medidas corporales y fotos de partida", "Compra de la semana", "Primera toma de creatina"],
-      nota: "Hoy no se entrena. Llegar mañana descansado vale más que cualquier sesión extra de última hora."
-    }
-  ],
+  /* Tipo de cada día del bloque híbrido (hibrido-avz), en el orden original. */
+  semana: [{ tipo: "fuerza" }, { tipo: "run" }, { tipo: "fuerza" }, { tipo: "fuerza" }, { tipo: "fuerza" }, { tipo: "fuerza" }, { tipo: "run" }],
   hoy: {
     fecha: "Lunes 14 de septiembre",
     etiqueta: "Semana 1 · día 1 — día pesado",
@@ -758,17 +681,17 @@ const DATA = {
       "Bici o cinta 8-10' progresivo (RPE 3 → 5)",
       "Movilidad de hombro: dislocaciones con banda 2×12",
       "Rotación externa con banda 2×15 por lado",
-      "Aproximación al press banca: barra vacía 1×10, 30 kg 1×5, 40 kg 1×3"
+      "Aproximación al press banca: 3 series subiendo el peso"
     ],
     principales: [
-      { ej: "Press banca con barra", series: 4, reps: "6-8", rir: "RIR 2-3", desc: "2-3 min", peso: "50 kg", nota: "Cuando saques las 4 series a 8 reps con RPE ≤ 8, la semana siguiente subes a 52,5 kg." },
-      { ej: "Press militar sentado (mancuernas)", series: 3, reps: "8-10", rir: "RIR 2-3", desc: "90 s", peso: "20 kg c/u", nota: "Espalda pegada al respaldo y costillas abajo: nada de arquear la lumbar para sacar la repetición." },
-      { ej: "Press inclinado con mancuernas", series: 3, reps: "10-12", rir: "RIR 2", desc: "90 s", peso: "12 kg c/u", nota: "Inclinación de 30°, no más: por encima el hombro se come el trabajo del pecho." }
+      { ej: "Press banca con barra", series: 4, reps: "6-8", rir: "RIR 2-3", desc: "2-3 min", peso: "a elegir", nota: "" },
+      { ej: "Press militar sentado (mancuernas)", series: 3, reps: "8-10", rir: "RIR 2-3", desc: "90 s", peso: "a elegir c/u", nota: "Espalda pegada al respaldo y costillas abajo: nada de arquear la lumbar para sacar la repetición." },
+      { ej: "Press inclinado con mancuernas", series: 3, reps: "10-12", rir: "RIR 2", desc: "90 s", peso: "a elegir c/u", nota: "Inclinación de 30°, no más: por encima el hombro se come el trabajo del pecho." }
     ],
     accesorios: [
-      { ej: "Elevaciones laterales", series: 4, reps: "12-20", rir: "RIR 1", desc: "60 s", peso: "6 kg c/u", nota: "Sube guiando con los codos, no con las manos. Aquí no se gana peso, se gana control." },
-      { ej: "Extensión de tríceps en polea", series: 3, reps: "10-15", rir: "RIR 1", desc: "60 s", peso: "15 kg", nota: "Codos pegados al cuerpo y quietos: solo se mueve el antebrazo." },
-      { ej: "Press francés (barra Z)", series: 3, reps: "10-15", rir: "RIR 1", desc: "60 s", peso: "12 kg", nota: "Si notas molestia en el codo, cambia a extensión con cuerda y no fuerces el rango." },
+      { ej: "Elevaciones laterales", series: 4, reps: "12-20", rir: "RIR 1", desc: "60 s", peso: "a elegir c/u", nota: "Sube guiando con los codos, no con las manos. Aquí no se gana peso, se gana control." },
+      { ej: "Extensión de tríceps en polea", series: 3, reps: "10-15", rir: "RIR 1", desc: "60 s", peso: "a elegir", nota: "Codos pegados al cuerpo y quietos: solo se mueve el antebrazo." },
+      { ej: "Press francés (barra Z)", series: 3, reps: "10-15", rir: "RIR 1", desc: "60 s", peso: "a elegir", nota: "Si notas molestia en el codo, cambia a extensión con cuerda y no fuerces el rango." },
       { ej: "Hollow hold", series: 3, reps: "20-30 s", rir: "—", desc: "45 s", peso: "Peso corporal", nota: "Lumbar pegada al suelo. En cuanto se despegue se acaba la serie, aunque queden segundos." }
     ],
     enfriamiento: [
@@ -777,44 +700,6 @@ const DATA = {
       "Movilidad torácica sobre foam 2×10"
     ]
   },
-  progresion: {
-    t: "Cómo progresan las cargas",
-    l: [
-      "Días pesados (lunes, miércoles, sábado): doble progresión. Te quedas en el mismo peso hasta completar TODAS las series en el tope del rango de reps con RPE ≤ 8.",
-      "Cuando lo consigues: +2,5 kg en tren superior y +5 kg en sentadilla, peso muerto y prensa. Y vuelves al fondo del rango de reps.",
-      "Viernes y domingo NUNCA suben peso: ahí progresas en repeticiones y en control, con cargas 10-15 % por debajo del día pesado.",
-      "Semanas 1-3 a RPE 7-8. Semana 4 deload: mismo peso, un 40 % menos de series.",
-      "Semanas 5-7 a RPE 8-9. Semana 8 descarga y re-test de las cuatro marcas.",
-      "Si fallas el rango dos semanas seguidas en un ejercicio, baja un 10 % y vuelve a subir. No se insiste contra un peso atascado."
-    ],
-    n: "Los pesos de partida son los de tu plantilla. Todo lo que suba a partir de aquí sale de lo que anotes tú, no de una estimación."
-  },
-  prs: [
-    { s: "S1", sentadilla: 40, muerto: 40, banca: 50, dominadas: 30 },
-    { s: "S2", sentadilla: 45, muerto: 45, banca: 52.5, dominadas: 32.5 },
-    { s: "S3", sentadilla: 50, muerto: 50, banca: 55, dominadas: 35 },
-    { s: "S4", sentadilla: 45, muerto: 45, banca: 50, dominadas: 32.5 },
-    { s: "S5", sentadilla: 52.5, muerto: 52.5, banca: 57.5, dominadas: 37.5 },
-    { s: "S6", sentadilla: 57.5, muerto: 57.5, banca: 60, dominadas: 40 },
-    { s: "S7", sentadilla: 62.5, muerto: 60, banca: 62.5, dominadas: 42.5 },
-    { s: "S8", sentadilla: 55, muerto: 52.5, banca: 57.5, dominadas: 37.5 }
-  ],
-  prsActuales: [
-    { ej: "Sentadilla trasera", pr: "40 kg", ratio: "0,57 × PC", obj: "62,5 kg" },
-    { ej: "Peso muerto rumano", pr: "40 kg", ratio: "0,57 × PC", obj: "60 kg" },
-    { ej: "Press banca", pr: "50 kg", ratio: "0,71 × PC", obj: "62,5 kg" },
-    { ej: "Jalón al pecho", pr: "30 kg", ratio: "0,43 × PC", obj: "42,5 kg" }
-  ],
-  tonelaje: [
-    { s: "S1", piernas: 11400, empuje: 9100, traccion: 7600, core: 600 },
-    { s: "S2", piernas: 12500, empuje: 9800, traccion: 8200, core: 700 },
-    { s: "S3", piernas: 13600, empuje: 10500, traccion: 8900, core: 750 },
-    { s: "S4", piernas: 8200, empuje: 6300, traccion: 5300, core: 450 },
-    { s: "S5", piernas: 14200, empuje: 10900, traccion: 9200, core: 780 },
-    { s: "S6", piernas: 15100, empuje: 11500, traccion: 9800, core: 820 },
-    { s: "S7", piernas: 15900, empuje: 12100, traccion: 10300, core: 860 },
-    { s: "S8", piernas: 9200, empuje: 7000, traccion: 6000, core: 500 }
-  ],
   hyrox: [
     { est: "SkiErg 1000 m", actual: "3:58", obj: "3:45", score: 78, corto: "Ski" },
     { est: "Sled Push 50 m", actual: "2:10", obj: "1:55", score: 84, corto: "Push" },
@@ -1108,17 +993,17 @@ DATA.dias = [
       "Bici o remo 8' progresivo (RPE 3 → 5)",
       "Colgarse de la barra 2×20 s para abrir el dorsal",
       "Face pull con banda 2×15 + rotación externa 2×12 por lado",
-      "Aproximación al jalón: 20 kg 1×10, 25 kg 1×5"
+      "Aproximación al jalón: 3 series subiendo el peso"
     ],
     principales: [
-      { ej: "Jalón al pecho", series: 4, reps: "8-10", rir: "RIR 2-3", desc: "2 min", peso: "30 kg", nota: "Lleva los codos al bolsillo, no tires con las manos. Pecho arriba y cero balanceo." },
-      { ej: "Remo sentado en polea", series: 4, reps: "10-12", rir: "RIR 2-3", desc: "90 s", peso: "25 kg", nota: "Escápulas primero, brazos después. La lumbar no se mueve en toda la serie." },
-      { ej: "Remo con mancuerna", series: 3, reps: "10-12", rir: "RIR 2", desc: "90 s", peso: "12 kg", nota: "Apoya bien la mano libre y no rotes el torso para sacar la última repetición." }
+      { ej: "Jalón al pecho", series: 4, reps: "8-10", rir: "RIR 2-3", desc: "2 min", peso: "a elegir", nota: "Lleva los codos al bolsillo, no tires con las manos. Pecho arriba y cero balanceo." },
+      { ej: "Remo sentado en polea", series: 4, reps: "10-12", rir: "RIR 2-3", desc: "90 s", peso: "a elegir", nota: "Escápulas primero, brazos después. La lumbar no se mueve en toda la serie." },
+      { ej: "Remo con mancuerna", series: 3, reps: "10-12", rir: "RIR 2", desc: "90 s", peso: "a elegir", nota: "Apoya bien la mano libre y no rotes el torso para sacar la última repetición." }
     ],
     accesorios: [
-      { ej: "Curl con barra", series: 4, reps: "10-15", rir: "RIR 1", desc: "60 s", peso: "10 kg", nota: "Codos pegados al costado. Si el cuerpo se balancea, es que sobra peso." },
-      { ej: "Curl martillo", series: 3, reps: "10-12", rir: "RIR 1", desc: "60 s", peso: "8 kg c/u", nota: "Agarre neutro para el braquial: es el músculo que engorda el brazo por debajo del bíceps." },
-      { ej: "Encogimientos", series: 3, reps: "15-20", rir: "RIR 1", desc: "60 s", peso: "15 kg", nota: "Sube el hombro hacia la oreja y aguanta un segundo arriba. Nada de rotar." },
+      { ej: "Curl con barra", series: 4, reps: "10-15", rir: "RIR 1", desc: "60 s", peso: "a elegir", nota: "Codos pegados al costado. Si el cuerpo se balancea, es que sobra peso." },
+      { ej: "Curl martillo", series: 3, reps: "10-12", rir: "RIR 1", desc: "60 s", peso: "a elegir c/u", nota: "Agarre neutro para el braquial: es el músculo que engorda el brazo por debajo del bíceps." },
+      { ej: "Encogimientos", series: 3, reps: "15-20", rir: "RIR 1", desc: "60 s", peso: "a elegir", nota: "Sube el hombro hacia la oreja y aguanta un segundo arriba. Nada de rotar." },
       { ej: "Dead bug", series: 3, reps: "10-12 por lado", rir: "—", desc: "45 s", peso: "Peso corporal", nota: "Lumbar pegada al suelo. En cuanto se despegue se acaba la serie, aunque queden repeticiones." }
     ],
     enfriamiento: [
@@ -1135,19 +1020,19 @@ DATA.dias = [
       "Bici 8-10' progresivo (RPE 3 → 5)",
       "Sentadilla profunda sostenida 2×30 s para cadera y tobillo",
       "Puente de glúteo 2×15 + monster walk con banda 2×12 por lado",
-      "Aproximación a la sentadilla: barra vacía 1×10, 25 kg 1×5, 35 kg 1×3"
+      "Aproximación a la sentadilla: 3 series subiendo el peso"
     ],
     principales: [
-      { ej: "Sentadilla", series: 4, reps: "6-8", rir: "RIR 2-3", desc: "2-3 min", peso: "40 kg", nota: "Profundidad hasta romper la paralela sin que se te vaya la lumbar. Si la técnica cae, la serie se acaba ahí." },
-      { ej: "Peso muerto rumano", series: 4, reps: "8-10", rir: "RIR 2-3", desc: "2 min", peso: "40 kg", nota: "Cadera atrás y barra pegada al muslo. Lo tienes que notar en el isquio, nunca en la lumbar." },
-      { ej: "Prensa", series: 3, reps: "10-12", rir: "RIR 2", desc: "90 s", peso: "80 kg", nota: "No bloquees la rodilla arriba y no dejes que la cadera se despegue del respaldo abajo." }
+      { ej: "Sentadilla", series: 4, reps: "6-8", rir: "RIR 2-3", desc: "2-3 min", peso: "a elegir", nota: "Profundidad hasta romper la paralela sin que se te vaya la lumbar. Si la técnica cae, la serie se acaba ahí." },
+      { ej: "Peso muerto rumano", series: 4, reps: "8-10", rir: "RIR 2-3", desc: "2 min", peso: "a elegir", nota: "Cadera atrás y barra pegada al muslo. Lo tienes que notar en el isquio, nunca en la lumbar." },
+      { ej: "Prensa", series: 3, reps: "10-12", rir: "RIR 2", desc: "90 s", peso: "a elegir", nota: "No bloquees la rodilla arriba y no dejes que la cadera se despegue del respaldo abajo." }
     ],
     accesorios: [
-      { ej: "Búlgara", series: 3, reps: "8 por pierna", rir: "RIR 2", desc: "90 s", peso: "10 kg c/u", nota: "Torso ligeramente adelantado para cargar el glúteo. Empieza siempre por la pierna mala." },
-      { ej: "Curl femoral", series: 3, reps: "10-15", rir: "RIR 1", desc: "60 s", peso: "20 kg", nota: "Bajada controlada de 3 segundos: el isquio crece sobre todo en la fase excéntrica." },
-      { ej: "Gemelo", series: 4, reps: "12-20", rir: "RIR 1", desc: "45 s", peso: "30 kg", nota: "Rango completo y pausa de un segundo arriba. Nada de rebotes." },
+      { ej: "Búlgara", series: 3, reps: "8 por pierna", rir: "RIR 2", desc: "90 s", peso: "a elegir c/u", nota: "Torso ligeramente adelantado para cargar el glúteo. Empieza siempre por la pierna mala." },
+      { ej: "Curl femoral", series: 3, reps: "10-15", rir: "RIR 1", desc: "60 s", peso: "a elegir", nota: "Bajada controlada de 3 segundos: el isquio crece sobre todo en la fase excéntrica." },
+      { ej: "Gemelo", series: 4, reps: "12-20", rir: "RIR 1", desc: "45 s", peso: "a elegir", nota: "Rango completo y pausa de un segundo arriba. Nada de rebotes." },
       { ej: "Plancha", series: 3, reps: "30-45 s", rir: "—", desc: "45 s", peso: "Peso corporal", nota: "Glúteo apretado y costillas abajo: la cadera ni sube ni cae." },
-      { ej: "Pallof press", series: 3, reps: "10 por lado", rir: "—", desc: "45 s", peso: "10 kg", nota: "Es antirrotación: el tronco no gira ni un grado por mucho que tire la polea." }
+      { ej: "Pallof press", series: 3, reps: "10 por lado", rir: "—", desc: "45 s", peso: "a elegir", nota: "Es antirrotación: el tronco no gira ni un grado por mucho que tire la polea." }
     ],
     enfriamiento: [
       "Bici Z1 5-8' muy suave",
@@ -1165,13 +1050,13 @@ DATA.dias = [
       "Rotación externa con banda 2×15 por lado"
     ],
     principales: [
-      { ej: "Press inclinado en máquina", series: 3, reps: "10-12", rir: "RIR 2", desc: "90 s", peso: "25 kg", nota: "Hoy no se sube peso: se busca bombeo y calidad de ejecución, no un récord." },
-      { ej: "Press Arnold", series: 3, reps: "10-12", rir: "RIR 2", desc: "90 s", peso: "10 kg c/u", nota: "Rota despacio. Si el hombro molesta, quédate en press militar normal y no fuerces." }
+      { ej: "Press inclinado en máquina", series: 3, reps: "10-12", rir: "RIR 2", desc: "90 s", peso: "a elegir", nota: "Hoy no se sube peso: se busca bombeo y calidad de ejecución, no un récord." },
+      { ej: "Press Arnold", series: 3, reps: "10-12", rir: "RIR 2", desc: "90 s", peso: "a elegir c/u", nota: "Rota despacio. Si el hombro molesta, quédate en press militar normal y no fuerces." }
     ],
     accesorios: [
-      { ej: "Aperturas", series: 3, reps: "12-15", rir: "RIR 1", desc: "60 s", peso: "8 kg c/u", nota: "Codo ligeramente flexionado y fijo. Estira el pecho abajo sin forzar el hombro." },
-      { ej: "Elevaciones frontales", series: 3, reps: "12-15", rir: "RIR 1", desc: "60 s", peso: "6 kg c/u", nota: "Sube solo hasta la altura de los ojos y sin impulso de cadera." },
-      { ej: "Patada de tríceps", series: 3, reps: "12-15", rir: "RIR 1", desc: "45 s", peso: "6 kg c/u", nota: "Codo alto y quieto: solo se mueve el antebrazo." },
+      { ej: "Aperturas", series: 3, reps: "12-15", rir: "RIR 1", desc: "60 s", peso: "a elegir c/u", nota: "Codo ligeramente flexionado y fijo. Estira el pecho abajo sin forzar el hombro." },
+      { ej: "Elevaciones frontales", series: 3, reps: "12-15", rir: "RIR 1", desc: "60 s", peso: "a elegir c/u", nota: "Sube solo hasta la altura de los ojos y sin impulso de cadera." },
+      { ej: "Patada de tríceps", series: 3, reps: "12-15", rir: "RIR 1", desc: "45 s", peso: "a elegir c/u", nota: "Codo alto y quieto: solo se mueve el antebrazo." },
       { ej: "Fondos en banco", series: 3, reps: "10-12", rir: "RIR 1", desc: "60 s", peso: "Peso corporal", nota: "Hombros atrás y baja solo hasta 90°. Más abajo es riesgo puro para el hombro." },
       { ej: "Plancha lateral", series: 3, reps: "30-45 s por lado", rir: "—", desc: "45 s", peso: "Peso corporal", nota: "Cadera alta y alineada. En cuanto cae, se acaba la serie." }
     ],
@@ -1191,17 +1076,17 @@ DATA.dias = [
       "Face pull con banda 2×15 + puente de glúteo 2×15"
     ],
     principales: [
-      { ej: "Jalón neutro", series: 3, reps: "10-12", rir: "RIR 2", desc: "90 s", peso: "25 kg", nota: "Agarre neutro, más amable con el hombro. Cargas por debajo de las del miércoles a propósito." },
-      { ej: "Remo con apoyo de pecho", series: 3, reps: "10-12", rir: "RIR 2", desc: "90 s", peso: "25 kg", nota: "El pecho no se despega del respaldo: así no puedes hacer trampa con la lumbar." },
-      { ej: "Peso muerto rumano (Lower B)", series: 3, reps: "10", rir: "RIR 2", desc: "90 s", peso: "30 kg", nota: "Es el segundo toque de pierna de la semana. Ligero y técnico, a 24 h del sábado." }
+      { ej: "Jalón neutro", series: 3, reps: "10-12", rir: "RIR 2", desc: "90 s", peso: "a elegir", nota: "Agarre neutro, más amable con el hombro. Cargas por debajo de las del miércoles a propósito." },
+      { ej: "Remo con apoyo de pecho", series: 3, reps: "10-12", rir: "RIR 2", desc: "90 s", peso: "a elegir", nota: "El pecho no se despega del respaldo: así no puedes hacer trampa con la lumbar." },
+      { ej: "Peso muerto rumano (Lower B)", series: 3, reps: "10", rir: "RIR 2", desc: "90 s", peso: "a elegir", nota: "Es el segundo toque de pierna de la semana. Ligero y técnico, a 24 h del sábado." }
     ],
     accesorios: [
-      { ej: "Face pull", series: 3, reps: "15-20", rir: "RIR 1", desc: "60 s", peso: "10 kg", nota: "Codos altos y separa al final del recorrido. Es tu seguro para el hombro." },
-      { ej: "Curl predicador", series: 3, reps: "10-12", rir: "RIR 1", desc: "60 s", peso: "10 kg", nota: "Sin despegar el brazo del apoyo y bajando del todo." },
-      { ej: "Curl concentrado", series: 3, reps: "12-15", rir: "RIR 1", desc: "45 s", peso: "8 kg c/u", nota: "Aguanta un segundo arriba. Esto es trabajo de detalle, no de carga." },
-      { ej: "Zancadas", series: 3, reps: "10 por pierna", rir: "RIR 2", desc: "90 s", peso: "10 kg c/u", nota: "Paso largo carga glúteo, paso corto carga cuádriceps. Elige uno y mantenlo toda la serie." },
-      { ej: "Gemelo", series: 3, reps: "15", rir: "RIR 1", desc: "45 s", peso: "30 kg", nota: "Mismo criterio que el sábado: rango completo y pausa arriba." },
-      { ej: "Farmer walk", series: 3, reps: "30-40 m", rir: "—", desc: "90 s", peso: "15 kg c/u", nota: "Hombros atrás y paso corto. Entrenas agarre y core en el mismo ejercicio." }
+      { ej: "Face pull", series: 3, reps: "15-20", rir: "RIR 1", desc: "60 s", peso: "a elegir", nota: "Codos altos y separa al final del recorrido. Es tu seguro para el hombro." },
+      { ej: "Curl predicador", series: 3, reps: "10-12", rir: "RIR 1", desc: "60 s", peso: "a elegir", nota: "Sin despegar el brazo del apoyo y bajando del todo." },
+      { ej: "Curl concentrado", series: 3, reps: "12-15", rir: "RIR 1", desc: "45 s", peso: "a elegir c/u", nota: "Aguanta un segundo arriba. Esto es trabajo de detalle, no de carga." },
+      { ej: "Zancadas", series: 3, reps: "10 por pierna", rir: "RIR 2", desc: "90 s", peso: "a elegir c/u", nota: "Paso largo carga glúteo, paso corto carga cuádriceps. Elige uno y mantenlo toda la serie." },
+      { ej: "Gemelo", series: 3, reps: "15", rir: "RIR 1", desc: "45 s", peso: "a elegir", nota: "Mismo criterio que el sábado: rango completo y pausa arriba." },
+      { ej: "Farmer walk", series: 3, reps: "30-40 m", rir: "—", desc: "90 s", peso: "a elegir c/u", nota: "Hombros atrás y paso corto. Entrenas agarre y core en el mismo ejercicio." }
     ],
     enfriamiento: [
       "Andar 5' + respiración diafragmática 2'",
@@ -1241,10 +1126,9 @@ const ORDEN_SEMANA = [0, 1, 2, 6, 4, 3, 5];
 (function () {
   const dias = DATA.dias.slice();
   const sem = DATA.semana.slice();
-  const cortos = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
   ORDEN_SEMANA.forEach((viejo, nuevo) => {
     DATA.dias[nuevo] = dias[viejo];
-    DATA.semana[nuevo] = Object.assign({}, sem[viejo], { dia: cortos[nuevo], fecha: (14 + nuevo) + " sep" });
+    DATA.semana[nuevo] = sem[viejo];
   });
 })();
 
@@ -2211,28 +2095,20 @@ const FAMILIAS = [
 const FAMILIAS_POR_ID = {};
 FAMILIAS.forEach((f) => { FAMILIAS_POR_ID[f.id] = f; });
 
-/* El bloque original (el de Pablo) se queda tal cual para quien ya lo
-   llevaba; la versión de la biblioteca es la misma sin pesos de nadie. */
-const DIAS_LIGEROS_LEGADO = [1, 3, 4, 6];
-const sesionesLegado = (generico) => DATA.dias.map((s, i) => {
+/* Las sesiones de «hibrido-avz» (Híbrido avanzado de 8 semanas). */
+const DIAS_LIGEROS_HIBRIDO = [1, 3, 4, 6];
+const sesionesHibrido = () => DATA.dias.map((s, i) => {
   const r = Object.assign({}, s);
-  if (DIAS_LIGEROS_LEGADO.indexOf(i) >= 0) r.ligero = true;
+  if (DIAS_LIGEROS_HIBRIDO.indexOf(i) >= 0) r.ligero = true;
   r.tipo = s.tipo || DATA.semana[i].tipo;
-  if (generico) {
-    /* Fuera las frases con kilos concretos: eran los de una persona. */
-    const sinKgTxt = (t) => String(t || "").split(". ").filter((f) => !/\d\s*kg/i.test(f)).join(". ");
-    const sinKg = (e) => Object.assign({}, e, {
-      peso: kgDe(e.peso) !== null ? (esCu(e.peso) ? ELIGE_CU : ELIGE) : e.peso, nota: sinKgTxt(e.nota)
-    });
-    r.principales = s.principales.map(sinKg);
-    r.accesorios = s.accesorios.map(sinKg);
-    r.calentamiento = s.calentamiento.map((x) => x.replace(/^(Aproximaci[oó]n[^:]*):.*\d\s*kg.*$/i, "$1: 3 series subiendo el peso"));
-    r.objetivo = sinKgTxt(s.objetivo);
-  }
+  /* Sin pesos: cada atleta elige los suyos la primera semana. */
+  const copia = (e) => Object.assign({}, e, { nota: e.nota || "" });
+  r.principales = s.principales.map(copia);
+  r.accesorios = s.accesorios.map(copia);
+  r.calentamiento = s.calentamiento.slice();
+  r.objetivo = s.objetivo || "";
   return r;
 });
-const PROGRAMA_LEGADO = "peak-bloque-1";
-const ENTRADA_LEGADO = { id: PROGRAMA_LEGADO, inicio: "2026-09-14", desde: "2026-09-14" };
 
 const NOMBRES_TIPO = { fuerza: "Fuerza", hipertrofia: "Hipertrofia", hibrido: "Híbrido", running: "Running", hyrox: "HYROX", grasa: "Pérdida de grasa", casa: "En casa" };
 const colorTipoSesion = (s) => s.descanso ? C.rest : s.tipo === "run" ? C.run : s.tipo === "hyrox" ? C.hyrox : s.ligero ? C.plio : C.fuerza;
@@ -2255,12 +2131,7 @@ function programaDe(id) {
   if (!id) return null;
   if (PROGRAMAS_CACHE[id]) return PROGRAMAS_CACHE[id];
   let p = null;
-  if (id === PROGRAMA_LEGADO) {
-    p = {
-      id: id, legado: true, nombre: DATA.mesociclo.nombre, tipo: "hibrido", nivel: "avanzado", n: 8,
-      fases: fasesDe(8), dias7: sesionesLegado(false), semana7: DATA.semana, progresion: DATA.progresion
-    };
-  } else {
+  {
     const t = String(id).split(".");
     const fam = FAMILIAS_POR_ID[t[0]];
     const n = parseInt(t[1], 10);
@@ -2268,7 +2139,7 @@ function programaDe(id) {
       const fases = fasesDe(n);
       p = Object.assign({}, fam, { id: id, familia: fam.id, n: n, fases: fases });
       if (fam.publicoDeLegado) {
-        p.dias7 = sesionesLegado(true);
+        p.dias7 = sesionesHibrido();
       } else {
         p.sesiones = fam.sesiones(fases, n);
       }
@@ -2300,7 +2171,7 @@ function crearPlan(entrada) {
   }
   const n = prog.n;
   return {
-    id: prog.id, prog: prog, nombre: prog.nombre, legado: !!prog.legado, semanas: n,
+    id: prog.id, prog: prog, nombre: prog.nombre, semanas: n,
     inicio: inicio, desde: desde, fin: masDias(inicio, n * 7 - 1),
     dias: dias, fases: prog.fases,
     diasEntreno: dias.filter((s) => !s.descanso).length,
@@ -4012,11 +3883,11 @@ const TAB_COM = TABS.length - 1;
    APP
    ══════════════════════════════════════════════════════════════ */
 /* ══════════════════════════════════════════════════════════════
-   PERSISTENCIA — todo lo que Pablo escribe sobrevive a recargas
+   PERSISTENCIA — todo lo que escribe el atleta sobrevive a recargas
    y a nuevas versiones de la app (mismo origen = mismo almacén).
    ══════════════════════════════════════════════════════════════ */
 const PH_KEY = "peakHybridPhysique.v1";
-const PH_DOC = "estado/pablo";
+const PH_DOC = "estado/atleta";
 
 /* Espejo en memoria: la fuente de verdad mientras la app está abierta.
    Se vuelca a dos sitios — localStorage (instantáneo, este navegador) y
@@ -5246,11 +5117,7 @@ function HybridOS() {
   const [mesOff, setMesOff] = useState(0);
   const [diaCal, setDiaCal] = useState(null);
   const [musculo, setMusculo] = useState(0);
-  const [baseLog, setBaseLog] = usePersist("baseLog", [
-    { id: 1, dia: 0, act: "circuito", min: 50, rpe: 7 },
-    { id: 2, dia: 2, act: "carrera_continua", min: 45, rpe: 8 },
-    { id: 3, dia: 4, act: "marcha", min: 60, rpe: 6 }
-  ]);
+  const [baseLog, setBaseLog] = usePersist("baseLog", []);
   const [nuevaBase, setNuevaBase] = usePersist("nuevaBase", { dia: 0, act: "carrera_continua", min: 45, rpe: 7, tiempo: "", km: "" });
   const [baseMsg, setBaseMsg] = useState("");
   const CON_DISTANCIA = ["carrera_continua", "carrera_series", "carrera_fartlek", "marcha", "natacion"];
@@ -5881,7 +5748,7 @@ function HybridOS() {
   const semVista = Math.min(BLOQUE_SEMANAS, Math.max(1, semHoy));
   const lunesVista = masDias(BLOQUE_INICIO, (semVista - 1) * 7);
   const SEMANA_PLAN = PLAN_ACT.semanaDe(semVista);
-  const MAPA_PLAN = PLAN_ACT.legado ? DATA.bloque8 : mapaPlan(PLAN_ACT);
+  const MAPA_PLAN = mapaPlan(PLAN_ACT);
   const PROGRESION_ACT = PLAN_ACT.prog ? PLAN_ACT.prog.progresion : PROGRESION_FUERZA;
   /* Próxima semana de descarga del plan, para Inicio. */
   const proximaDescarga = (() => {
@@ -6075,16 +5942,6 @@ function HybridOS() {
   const DIAS_SEM = ["L", "M", "X", "J", "V", "S", "D"];
   const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
     "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
-  // getDay(): 0=domingo … 6=sábado
-  const PATRON = {
-    1: { t: "fuerza", c: C.fuerza, n: "Push A — pesado", k: "Push A" },
-    2: { t: "run", c: C.run, n: "Carrera Z2 + pliometría", k: "Carrera" },
-    3: { t: "fuerza", c: C.fuerza, n: "Pull A — pesado", k: "Pull A" },
-    4: { t: "run", c: C.run, n: "Series de carrera", k: "Series" },
-    5: { t: "fuerza", c: C.plio, n: "Push B — ligero (flexible)", k: "Push B" },
-    6: { t: "fuerza", c: C.fuerza, n: "Lower A — pesado", k: "Lower A" },
-    0: { t: "fuerza", c: C.plio, n: "Pull B + Lower B — ligero", k: "Pull B" }
-  };
   const HOY_D = new Date();
   const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
   const infoDia = (d) => {
@@ -6102,15 +5959,13 @@ function HybridOS() {
     const fase = faseSemana(sem, pl);
     const dl = fase === "deload" || fase === "descarga";
     const s = pl.dias[iSem];
-    const p = pl.legado ? PATRON[d.getDay()] : null;
     const ses = s.descanso ? null : pl.semanaDe(sem)[iSem];
     return {
-      c: s.descanso ? C.rest : dl ? C.rest : p ? p.c : ses.color,
-      n: p ? p.n : s.titulo,
-      k: s.descanso ? "" : p ? p.k : s.titulo.split(" — ")[0],
+      c: s.descanso ? C.rest : dl ? C.rest : ses.color,
+      n: s.titulo,
+      k: s.descanso ? "" : s.titulo.split(" — ")[0],
       extra: "Semana " + sem + " de " + pl.semanas + " · " + pl.nombre + (fase === "deload" ? " · DESCARGA" : fase === "descarga" ? " · DESCARGA Y TEST" : ""),
-      dl: dl && !s.descanso, ses: ses,
-      base: pl.legado ? baseLog.filter((e) => e.dia === iSem) : []
+      dl: dl && !s.descanso, ses: ses
     };
   };
   const mesBase = new Date(HOY_D.getFullYear(), HOY_D.getMonth() + mesOff, 1);
@@ -6939,11 +6794,6 @@ function HybridOS() {
                     background: inf.c || "transparent"
                   }} />
                 )}
-                {inf.base && inf.base.length ? (
-                  <div style={{
-                    width: 4, height: 4, borderRadius: 2, background: C.hyrox
-                  }} />
-                ) : null}
               </button>
             );
           })}
@@ -7038,39 +6888,6 @@ function HybridOS() {
                   ))}
                 </div>
               ) : null}
-              {iSel.base && iSel.base.length ? (
-                <div style={{
-                  marginTop: 8, padding: "8px 10px", borderRadius: 10,
-                  background: C.surface2, border: "1px solid " + C.border2,
-                  borderLeft: "2px solid " + C.hyrox
-                }}>
-                  <div style={{ fontSize: 10, color: C.hyrox, fontWeight: 600, marginBottom: 6 }}>
-                    Deporte en la base
-                  </div>
-                  {iSel.base.map((e) => {
-                    const cf = conflicto(e);
-                    return (
-                      <div key={e.id} style={{ marginBottom: 5 }}>
-                        <div className="flex items-center justify-between">
-                          <span style={{ fontSize: 10.5, color: C.text }}>{actDe(e.act).n}</span>
-                          <span style={{ fontSize: 9.5, color: C.dim, flexShrink: 0, marginLeft: 8 }}>
-                            {txtBase(e)}
-                          </span>
-                        </div>
-                        {cf.n > 0 ? (
-                          <div style={{
-                            fontSize: 9.5, marginTop: 3, lineHeight: 1.45,
-                            color: cf.n === 2 ? C.bad : C.warn
-                          }}>{cf.n === 2 ? "⚠️ " : "• "}{cf.t}</div>
-                        ) : null}
-                      </div>
-                    );
-                  })}
-                  <div style={{ fontSize: 9, color: C.dim, marginTop: 4 }}>
-                    Se repite cada semana. Lo editas en Entreno → Hoy.
-                  </div>
-                </div>
-              ) : null}
             </div>
             );
           })() : (
@@ -7083,7 +6900,7 @@ function HybridOS() {
             {[
               { n: "Fuerza (pesado)", c: C.fuerza }, { n: "Fuerza (ligero)", c: C.plio },
               { n: "Carrera", c: C.run }, { n: "Descarga o descanso", c: C.rest },
-              PLAN_ACT.legado ? { n: "Base", c: C.hyrox } : { n: "HYROX y circuitos", c: C.hyrox }
+              { n: "HYROX y circuitos", c: C.hyrox }
             ].map((l) => (
               <div key={l.n} className="flex items-center gap-1">
                 <div style={{ width: 6, height: 6, borderRadius: 3, background: l.c }} />
@@ -7115,7 +6932,7 @@ function HybridOS() {
               ? " Semana de descarga: mismo peso y un 40 % menos de series."
               : faseVista === "descarga"
                 ? " Última semana: descarga y test."
-                : semVista === 1 && !PLAN_ACT.legado
+                : semVista === 1
                   ? " Primera semana: elige pesos con los que te queden en recámara las repeticiones que marca cada ejercicio."
                   : " Las cargas ya están ajustadas a lo que anotaste la semana pasada."}
         </div>
@@ -7201,21 +7018,7 @@ function HybridOS() {
           ) : null}
         </Card>
 
-        {PLAN_ACT.legado ? (<>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
-          <Stat label="Series lower" value={DATA.volumenSemanal.seriesLower} sub="Sábado pesado + domingo ligero" />
-          <Stat label="Series upper" value={DATA.volumenSemanal.seriesUpper} sub="≈ 13 por músculo y semana" />
-          <Stat label="Km de carrera" value={DATA.volumenSemanal.km} unit="km" sub="Martes Z2 + jueves series" accent />
-          <Stat label="Contactos plio" value={DATA.volumenSemanal.contactosPlio} sub="Techo del bloque: 220" />
-        </div>
-
-        <Coach tone="warn">
-          ⚠️ Son <b>siete días seguidos de actividad</b>, así que la semana 1 arranca por debajo de lo que podrías
-          hacer y es a propósito: si empiezas a tope no te queda margen para ocho semanas. El fusible es el
-          <b> viernes</b>: es el único día ligero que puedes convertir en descanso activo sin romper el reparto de
-          músculos. Si el readiness baja de 60, úsalo.
-        </Coach>
-        </>) : (<>
+        <>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
           <Stat label="Sesiones" value={PLAN_ACT.diasEntreno} sub="por semana" />
           <Stat label="Semana" value={semVista + "/" + BLOQUE_SEMANAS} sub={NOMBRE_FASE[faseVista]} accent />
@@ -7226,7 +7029,7 @@ function HybridOS() {
           {PLAN_ACT.prog && PLAN_ACT.prog.resumen} Si un día no puedes entrenar, mueve la sesión al siguiente día de
           descanso; nunca juntes dos sesiones duras el mismo día.
         </Coach>
-        </>)}
+        </>
       </div>
     );
   };
@@ -7800,238 +7603,6 @@ function HybridOS() {
           ))}
         </Card>
 
-        {/* Bloques personales del bloque original: solo para quien lo lleva. */}
-        {PLAN_ACT.legado ? (<>
-        <Card title="Deporte en la base" icon={ShieldCheck} right={baseLog.length + " sesiones/semana"}>
-          <div style={{ fontSize: 11, color: C.sub, lineHeight: 1.5, marginBottom: 12 }}>
-            Registra lo que te hacen hacer en la base. No es opcional para ti, así que el plan se adapta
-            alrededor de esas sesiones, no al revés.
-          </div>
-
-          <div style={{ background: C.surface2, borderRadius: 11, padding: 11, marginBottom: 12 }}>
-            <div style={{ fontSize: 10, color: C.sub, marginBottom: 6 }}>Día</div>
-            <div className="flex gap-1" style={{ marginBottom: 12 }}>
-              {DIAS_SEM.map((d, i) => (
-                <button
-                  key={i}
-                  onClick={() => setNuevaBase({ ...nuevaBase, dia: i })}
-                  style={{
-                    flex: 1, padding: "7px 0", borderRadius: 8, cursor: "pointer", fontSize: 11,
-                    background: nuevaBase.dia === i ? C.accSoft : "transparent",
-                    border: "1px solid " + (nuevaBase.dia === i ? C.acc : C.border2),
-                    color: nuevaBase.dia === i ? C.acc : C.dim, transition: "all .18s ease"
-                  }}
-                >{d}</button>
-              ))}
-            </div>
-
-            <div style={{ fontSize: 10, color: C.sub, marginBottom: 6 }}>Actividad</div>
-            <div className="flex flex-wrap gap-2" style={{ marginBottom: 12 }}>
-              {DATA.actividadesBase.map((a) => {
-                const on = a.subs ? esSubDe(a, nuevaBase.act) : nuevaBase.act === a.id;
-                const abierto = a.subs && (actAbierta === a.id || on);
-                return (
-                  <button
-                    key={a.id}
-                    onClick={() => {
-                      if (a.subs) setActAbierta(actAbierta === a.id ? null : a.id);
-                      else { setActAbierta(null); setNuevaBase({ ...nuevaBase, act: a.id }); }
-                    }}
-                    className="flex items-center gap-1"
-                    style={{
-                      padding: "6px 10px", borderRadius: 16, cursor: "pointer", fontSize: 10.5,
-                      background: on ? C.accSoft : "transparent",
-                      border: "1px solid " + (on ? C.acc : C.border2),
-                      color: on ? C.acc : C.dim, transition: "all .18s ease"
-                    }}
-                  >
-                    {a.n}
-                    {a.subs && (
-                      <span style={{
-                        fontSize: 8, marginLeft: 1,
-                        display: "inline-block",
-                        transform: abierto ? "rotate(90deg)" : "none",
-                        transition: "transform .18s ease"
-                      }}>▶</span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            {DATA.actividadesBase.filter((a) => a.subs && (actAbierta === a.id || esSubDe(a, nuevaBase.act))).map((a) => (
-              <div key={a.id} style={{
-                marginTop: -6, marginBottom: 12, paddingLeft: 10,
-                borderLeft: "1px solid " + C.border2
-              }}>
-                <div style={{ fontSize: 9.5, color: C.dim, marginBottom: 6 }}>Tipo de {a.n.split(" ")[0].toLowerCase()}</div>
-                <div className="flex flex-wrap gap-2">
-                  {a.subs.map((sb) => {
-                    const onS = nuevaBase.act === sb.id;
-                    return (
-                      <button
-                        key={sb.id}
-                        onClick={() => setNuevaBase({ ...nuevaBase, act: sb.id })}
-                        style={{
-                          padding: "5px 10px", borderRadius: 14, cursor: "pointer", fontSize: 10,
-                          background: onS ? C.accSoft : "transparent",
-                          border: "1px solid " + (onS ? C.acc : C.border),
-                          color: onS ? C.acc : C.dim, transition: "all .18s ease"
-                        }}
-                      >{sb.n}</button>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-
-            <div className="flex gap-2" style={{ marginBottom: 12 }}>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: 10, color: C.sub, marginBottom: 4 }}>Tiempo</div>
-                <input
-                  type="text"
-                  placeholder={"17' 30\""}
-                  value={nuevaBase.tiempo || ""}
-                  onChange={(e) => setNuevaBase({ ...nuevaBase, tiempo: e.target.value })}
-                  style={{
-                    width: "100%", boxSizing: "border-box", padding: "8px 10px", borderRadius: 8,
-                    background: C.surface, border: "1px solid " + C.border2, color: C.text,
-                    fontFamily: FONT_NUM, fontSize: 14, outline: "none"
-                  }}
-                />
-              </div>
-              {CON_DISTANCIA.indexOf(nuevaBase.act) >= 0 ? (
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 10, color: C.sub, marginBottom: 4 }}>Distancia (km)</div>
-                  <input
-                    type="text"
-                    inputMode="decimal"
-                    placeholder="5,2"
-                    value={nuevaBase.km || ""}
-                    onChange={(e) => setNuevaBase({ ...nuevaBase, km: e.target.value })}
-                    style={{
-                      width: "100%", boxSizing: "border-box", padding: "8px 10px", borderRadius: 8,
-                      background: C.surface, border: "1px solid " + C.border2, color: C.text,
-                      fontFamily: FONT_NUM, fontSize: 14, outline: "none"
-                    }}
-                  />
-                </div>
-              ) : null}
-            </div>
-
-            <div className="flex justify-between" style={{ marginBottom: 5 }}>
-              <span style={{ fontSize: 10, color: C.sub }}>Esfuerzo percibido</span>
-              <span style={{ fontFamily: FONT_NUM, fontSize: 16, color: C.hyrox }}>RPE {nuevaBase.rpe}</span>
-            </div>
-            <input
-              type="range" min={3} max={10} step={1} value={nuevaBase.rpe}
-              onChange={(e) => setNuevaBase({ ...nuevaBase, rpe: parseInt(e.target.value, 10) })}
-              style={{ width: "100%", accentColor: C.hyrox, cursor: "pointer", marginBottom: 12 }}
-            />
-
-            <button
-              onClick={addBase}
-              className="flex items-center justify-center gap-2"
-              style={{
-                width: "100%", padding: "10px 0", borderRadius: 9, cursor: "pointer",
-                background: C.acc, border: "none", color: C.bg, fontSize: 12, fontWeight: 600
-              }}
-            >
-              <Plus size={14} /> Añadir sesión
-            </button>
-            {baseMsg ? <div style={{ fontSize: 10.5, color: C.warn, marginTop: 7 }}>{baseMsg}</div> : null}
-          </div>
-
-          {baseLog.length === 0 ? (
-            <div style={{ fontSize: 11, color: C.dim, lineHeight: 1.5 }}>
-              Sin sesiones registradas. Añade las tuyas arriba y ajusto el plan de la semana.
-            </div>
-          ) : baseLog.map((e) => {
-            const a = actDe(e.act);
-            const cf = conflicto(e);
-            const col = cf.n === 2 ? C.bad : cf.n === 1 ? C.warn : C.ok;
-            return (
-              <div key={e.id} style={{
-                borderLeft: "2px solid " + col, paddingLeft: 10, marginBottom: 12
-              }}>
-                <div className="flex justify-between items-start">
-                  <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: 12, color: C.text, fontWeight: 600 }}>
-                      {DIAS_LARGO[e.dia]} · {a.n}
-                    </div>
-                    <div style={{ fontSize: 10, color: C.dim, marginTop: 1 }}>
-                      {txtBase(e)}
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => delBase(e.id)}
-                    style={{
-                      width: 24, height: 24, borderRadius: 6, cursor: "pointer", flexShrink: 0,
-                      background: "transparent", border: "1px solid " + C.border2,
-                      display: "flex", alignItems: "center", justifyContent: "center"
-                    }}
-                  ><X size={11} style={{ color: C.dim }} /></button>
-                </div>
-                <div style={{ fontSize: 10.5, color: col, marginTop: 5, lineHeight: 1.45 }}>
-                  {cf.n === 0 ? "✓ " : "⚠️ "}{cf.t}
-                </div>
-              </div>
-            );
-          })}
-
-          <div className="grid grid-cols-3 gap-2" style={{ marginTop: 12 }}>
-            <div style={{ background: C.surface2, borderRadius: 10, padding: 9 }}>
-              <div style={{ fontSize: 9, color: C.sub }}>Minutos base</div>
-              <div style={{ fontFamily: FONT_NUM, fontSize: 20, color: C.text }}>{minBase}</div>
-            </div>
-            <div style={{ background: C.surface2, borderRadius: 10, padding: 9 }}>
-              <div style={{ fontSize: 9, color: C.sub }}>Carga (min×RPE)</div>
-              <div style={{ fontFamily: FONT_NUM, fontSize: 20, color: nivelCarga === 2 ? C.bad : nivelCarga === 1 ? C.warn : C.ok }}>
-                {Math.round(cargaBase)}
-              </div>
-            </div>
-            <div style={{ background: C.surface2, borderRadius: 10, padding: 9 }}>
-              <div style={{ fontSize: 9, color: C.sub }}>Sesiones/semana</div>
-              <div style={{ fontFamily: FONT_NUM, fontSize: 20, color: C.text }}>{baseLog.length + 6}</div>
-            </div>
-          </div>
-
-          <div style={{
-            marginTop: 12, padding: "10px 12px", borderRadius: 10,
-            background: nivelCarga === 2 ? "rgba(251,113,133,0.07)" : nivelCarga === 1 ? "rgba(251,191,36,0.07)" : "rgba(74,222,128,0.07)",
-            border: "1px solid " + (nivelCarga === 2 ? "rgba(251,113,133,0.25)" : nivelCarga === 1 ? "rgba(251,191,36,0.25)" : "rgba(74,222,128,0.25)")
-          }}>
-            <div style={{ fontSize: 11, color: C.text, fontWeight: 600, marginBottom: 4 }}>
-              {nivelCarga === 2 ? "Ajuste obligatorio" : nivelCarga === 1 ? "Ajuste recomendado" : "Carga asumible"}
-            </div>
-            <div style={{ fontSize: 11, color: C.sub, lineHeight: 1.5 }}>
-              {nivelCarga === 2
-                ? "Estás sumando demasiado. Baja el gimnasio a 3 sesiones de 45 min, quita las series del jueves y convierte el domingo en paseo de recuperación. La adaptación no viene de acumular, viene de recuperar."
-                : nivelCarga === 1
-                  ? "Con esta carga, recorta una serie de cada ejercicio principal y baja las series del jueves 2 km. La instrucción de la base no se negocia, así que el que cede es el plan."
-                  : "Puedes seguir el plan tal cual está. Revisa esta cifra cada semana: si sube por encima de 90, avísame y reajusto."}
-            </div>
-          </div>
-        </Card>
-
-        <Card title="Antes de arrancar" icon={CalendarDays} right="empiezas mañana">
-          {DATA.puente.map((p) => (
-            <div key={p.fecha} style={{
-              borderLeft: "2px solid " + p.c, paddingLeft: 10, marginBottom: 14
-            }}>
-              <div className="flex justify-between items-center" style={{ marginBottom: 4 }}>
-                <span style={{ fontSize: 12.5, color: C.text, fontWeight: 600 }}>{p.t}</span>
-                <span style={{ fontFamily: FONT_NUM, fontSize: 15, color: p.c }}>{p.dia} {p.fecha}</span>
-              </div>
-              {p.bloques.map((b, i) => (
-                <div key={i} style={{ fontSize: 11, color: C.sub, lineHeight: 1.45 }}>· {b}</div>
-              ))}
-              <div style={{ fontSize: 10.5, color: C.dim, marginTop: 4, lineHeight: 1.45 }}>💡 {p.nota}</div>
-            </div>
-          ))}
-        </Card>
-        </>) : null}
-
         <Card title={PROGRESION_ACT.t} icon={TrendingUp} right="regla del plan">
           {PROGRESION_ACT.l.map((x, i) => (
             <div key={i} className="flex items-start gap-2" style={{ marginBottom: 7 }}>
@@ -8072,16 +7643,8 @@ function HybridOS() {
         </div>
       ))}
 
-      <Card title={PLAN_ACT.legado ? "Reglas de oro del bloque" : "Reglas de oro del plan"} icon={Zap}>
-        {(!PLAN_ACT.legado ? PLAN_ACT.prog.progresion.l : [
-          "Solo se sube peso en los días pesados: lunes, miércoles y sábado. Viernes y domingo NUNCA.",
-          "Si subes peso el lunes o el miércoles, el viernes o el domingo mantienes o bajas 2 kg.",
-          "El miércoles deja 1-2 reps en reserva (RPE 8-9). Si vas al fallo, el domingo no podrás entrenar espalda.",
-          "Martes: 5:00-5:15 /km y FC 140-148. Es día suave, no compitas contigo mismo.",
-          "Viernes es el día flexible: si el readiness baja de 60, se convierte en descanso activo.",
-          "Cada músculo se toca 2 veces por semana: pierna el sábado pesado y el domingo en ligero.",
-          "Dominadas: cuando hagas 4 series de 8 reps libres, sustituyen al jalón al pecho."
-        ]).map((r, i) => (
+      <Card title="Reglas de oro del plan" icon={Zap}>
+        {PLAN_ACT.prog.progresion.l.map((r, i) => (
           <div key={i} className="flex items-start gap-2" style={{ marginBottom: 7 }}>
             <Check size={13} style={{ color: C.ok, marginTop: 2, flexShrink: 0 }} />
             <span style={{ fontSize: 11.5, color: C.sub, lineHeight: 1.45 }}>{r}</span>
@@ -8132,66 +7695,7 @@ function HybridOS() {
     </div>
   );
 
-  const rProgresion = () => !PLAN_ACT.legado ? rProgresionPlan() : (
-    <div>
-      <Card title="Progresión prevista de cargas" icon={TrendingUp} right="8 semanas · kg">
-        <div style={{ height: 210 }}>
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={DATA.prs} margin={{ top: 5, right: 5, left: -22, bottom: 0 }}>
-              <CartesianGrid stroke={C.border} vertical={false} />
-              <XAxis dataKey="s" {...axis} />
-              <YAxis {...axis} />
-              <Tooltip content={<TT />} />
-              <Legend wrapperStyle={{ fontSize: 10, color: C.sub }} />
-              <Line type="monotone" dataKey="sentadilla" name="Sentadilla" stroke={C.acc} strokeWidth={2} dot={false} />
-              <Line type="monotone" dataKey="muerto" name="Peso muerto rumano" stroke={C.run} strokeWidth={2} dot={false} />
-              <Line type="monotone" dataKey="banca" name="Press banca" stroke={C.hyrox} strokeWidth={2} dot={false} />
-              <Line type="monotone" dataKey="dominadas" name="Jalón al pecho" stroke={C.plio} strokeWidth={2} dot={false} />
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
-      </Card>
-
-      <Card title="Tonelaje semanal previsto" icon={Activity} right="8 semanas · kg">
-        <div style={{ height: 200 }}>
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={DATA.tonelaje} margin={{ top: 5, right: 5, left: -12, bottom: 0 }}>
-              <CartesianGrid stroke={C.border} vertical={false} />
-              <XAxis dataKey="s" {...axis} />
-              <YAxis {...axis} />
-              <Tooltip content={<TT />} />
-              <Legend wrapperStyle={{ fontSize: 10 }} />
-              <Bar dataKey="piernas" name="Piernas" stackId="a" fill={C.acc} />
-              <Bar dataKey="empuje" name="Empuje" stackId="a" fill={C.run} />
-              <Bar dataKey="traccion" name="Tracción" stackId="a" fill={C.plio} />
-              <Bar dataKey="core" name="Core" stackId="a" fill={C.hyrox} radius={[4, 4, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      </Card>
-
-      <Card title="Marcas de partida" icon={Target}>
-        {DATA.prsActuales.map((p) => (
-          <div key={p.ej} className="flex justify-between items-center" style={{
-            padding: "8px 0", borderBottom: "1px solid " + C.border
-          }}>
-            <div>
-              <div style={{ fontSize: 12, color: C.text }}>{p.ej}</div>
-              <div style={{ fontSize: 10, color: C.dim }}>{p.ratio} · objetivo {p.obj}</div>
-            </div>
-            <div style={{ fontFamily: FONT_NUM, fontSize: 22, color: C.acc }}>{p.pr}</div>
-          </div>
-        ))}
-      </Card>
-
-      <Coach tone="fire">
-        🔥 Ojo con lo que estás mirando: esto es la <b>progresión prevista</b>, no lo que ya has levantado.
-        Las curvas salen de aplicar la doble progresión a tus pesos de partida, con el deload de la S4 y la
-        descarga de la S8 ya metidos. Si una semana no completas el rango, la línea real se aplana y no pasa
-        nada: se repite peso y se sigue.
-      </Coach>
-    </div>
-  );
+  const rProgresion = () => rProgresionPlan();
 
   /* ══════════════════════════════════════════════════════════════
      PROGRAMAS — biblioteca de planes (Entreno → Programas)
@@ -10789,15 +10293,7 @@ function HybridOS() {
       f: fCorta(masDias(BLOQUE_INICIO, (BLOQUE_SEMANAS - 1) * 7)), t: "Última semana: descarga y test",
       d: "Mide lo que has ganado y elige tu siguiente programa en Entreno → Programas.", c: C.acc
     }]);
-    const hitos = !PLAN_ACT.legado ? hitosPlan() : [
-      { f: "4 sep", t: "Test de referencia", d: "5RM en sentadilla y banca, dominadas AMRAP, 500 m remo.", c: C.acc },
-      { f: "5 sep", t: "Test de 10 km", d: "Fija tus zonas reales de carrera y resuelve la incoherencia del 5K.", c: C.run },
-      { f: "14 sep", t: "Arranque Bloque 1", d: "Semana 1 de 8. Desde aquí las cargas se ajustan solas a lo que anotes.", c: C.acc },
-      { f: "12 sep", t: "Primer contacto Hyrox", d: "Formato reducido de 3 estaciones para medir transiciones.", c: C.hyrox },
-      { f: "28 sep", t: "Entra beta-alanina", d: "Segunda tanda de suplementación tras 2 semanas de base.", c: C.plio },
-      { f: "5 oct", t: "Deload (Semana 4)", d: "Mismo peso y un 40 % menos de series. Baja todo, no solo el gimnasio.", c: C.rest },
-      { f: "8 nov", t: "Cierre del bloque", d: "Re-test de las 4 marcas y diseño del Bloque 2.", c: C.acc }
-    ];
+    const hitos = hitosPlan();
     return (
       <div>
         <Card
