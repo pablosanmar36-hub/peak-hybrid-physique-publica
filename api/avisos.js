@@ -10,7 +10,7 @@
 const webpush = require("web-push");
 const { igualSeguro } = require("./_seguridad");
 
-const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL || "https://PENDIENTE.supabase.co";
+const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL || "https://wulaobuoxfwjzycpjdxw.supabase.co";
 const PLAN = { 1: "Push A", 2: "Carrera", 3: "Pull A", 4: "Series de carrera", 5: "Push B", 6: "Lower A", 0: "Pull B" };
 
 function hoyMadrid() {

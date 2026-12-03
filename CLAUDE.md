@@ -8,7 +8,7 @@
 - Aquí no puede haber nada personal de Pablo: ni sus pesos, ni sus fechas, ni su bloque por defecto.
   - Cada atleta elige su programa en Entreno → Programas.
   - El bloque original está en la biblioteca como «hibrido-avz», sin kilos.
-- Estado de la conexión: mientras ponga `PENDIENTE.supabase.co`, aún no tiene Supabase. Hay que sustituirlo en estos sitios:
+- Supabase propio: `wulaobuoxfwjzycpjdxw` (cuenta de Supabase aparte de la personal). Web: peak-hybrid-physique-publica.vercel.app. Si cambia el proyecto, hay que cambiarlo en estos sitios:
   - `fuente/v3_component_body.jsx`: PH_SB_URL, PH_SB_KEY y SQL_EDITOR.
   - `api/config.js`, `api/_seguridad.js` y `api/avisos.js`.
   - La CSP de `vercel.json`.

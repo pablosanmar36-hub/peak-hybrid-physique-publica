@@ -21,7 +21,7 @@
  * res.json(), que no existen en todos los entornos.
  */
 
-const SUPABASE_URL_POR_DEFECTO = "https://PENDIENTE.supabase.co";
+const SUPABASE_URL_POR_DEFECTO = "https://wulaobuoxfwjzycpjdxw.supabase.co";
 const SUPABASE_PUBLISHABLE_POR_DEFECTO = "";
 
 function primeraConValor(env, nombres) {

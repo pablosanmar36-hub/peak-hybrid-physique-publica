@@ -11,7 +11,7 @@
  */
 const crypto = require("crypto");
 
-const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL || "https://PENDIENTE.supabase.co";
+const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL || "https://wulaobuoxfwjzycpjdxw.supabase.co";
 const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || "";
 
 function responder(res, codigo, cuerpo) {
